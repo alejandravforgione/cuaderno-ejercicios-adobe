@@ -7,88 +7,105 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['JetBrains Mono', 'monospace'],
-                        display: ['Rajdhani', 'sans-serif'],
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
                     }
                 }
             }
         };
     </script>
     <style>
-        /* Brand Design Tokens — BODEGA.STUDIO Brandboard */
+        /* Brand Design Tokens — Minimal Studio Edition */
         :root {
             --brand-primary: #273828;
             --brand-accent: #E0FE8B;
-            --brand-accent-soft: #f4fed4;
-            --brand-ink: #1F2220;
-            --brand-bg: #F4F5F2;
-            --brand-banner-bg: #273828;
-            --brand-banner-text: #FFFFFF;
-            --brand-gradient: linear-gradient(90deg, #E0FE8B 0%, #273828 100%);
+            --brand-accent-soft: #f6fce6;
+            --brand-ink: #1e2420;
+            --brand-muted: #5c665f;
+            --brand-bg: #f6f7f5;
+            --brand-surface: #ffffff;
+            --brand-line: rgba(39, 56, 40, 0.11);
         }
 
-        /* Soft off-white graph-paper notebook background */
+        /* Blindaje para que el modal nunca quede flotando al entrar */
+        #access-gate.hidden {
+            display: none !important;
+        }
+
         body {
             background-color: var(--brand-bg);
-            background-image:
-                linear-gradient(to right, rgba(39, 56, 40, 0.06) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(39, 56, 40, 0.06) 1px, transparent 1px);
-            background-size: 24px 24px;
+            background-image: radial-gradient(rgba(39, 56, 40, 0.08) 1px, transparent 1px);
+            background-size: 28px 28px;
             color: var(--brand-ink);
-            padding-bottom: 5.5rem;
+            padding-bottom: 6rem;
         }
 
-        /* Dotted artboard inside cards */
         .dot-board {
-            background-color: #ffffff;
-            background-image: radial-gradient(#cbd5e1 1.15px, transparent 1.15px);
-            background-size: 18px 18px;
+            background-color: #fbfcfa;
+            background-image: radial-gradient(rgba(39, 56, 40, 0.14) 1px, transparent 1px);
+            background-size: 20px 20px;
         }
 
-        /* Transparency checkerboard for Photoshop Layer Mask exercise */
         .checker-bg {
-            background-color: #e2e8f0;
+            background-color: #eef1ee;
             background-image:
-                linear-gradient(45deg, #cbd5e1 25%, transparent 25%),
-                linear-gradient(-45deg, #cbd5e1 25%, transparent 25%),
-                linear-gradient(45deg, transparent 75%, #cbd5e1 75%),
-                linear-gradient(-45deg, transparent 75%, #cbd5e1 75%);
+                linear-gradient(45deg, #dce2dc 25%, transparent 25%),
+                linear-gradient(-45deg, #dce2dc 25%, transparent 25%),
+                linear-gradient(45deg, transparent 75%, #dce2dc 75%),
+                linear-gradient(-45deg, transparent 75%, #dce2dc 75%);
             background-size: 16px 16px;
             background-position: 0 0, 0 8px, 8px -8px, -8px 0;
         }
 
-        /* Physical keycap badge */
         kbd.keycap {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            padding: 0.12rem 0.5rem;
+            padding: 0.14rem 0.5rem;
             font-family: 'JetBrains Mono', monospace;
-            font-size: 0.78rem;
-            font-weight: 700;
+            font-size: 0.74rem;
+            font-weight: 600;
             color: #273828;
-            background: #ffffff;
-            border: 1px solid #cbd5ce;
-            border-bottom-width: 2.5px;
-            border-radius: 0.45rem;
-            box-shadow: 0 1px 2px rgba(39, 56, 40, 0.06);
+            background: #f8faf7;
+            border: 1px solid rgba(39, 56, 40, 0.18);
+            border-bottom-width: 2px;
+            border-radius: 0.5rem;
         }
 
-        /* Completed green rotated stamp */
+        .exercise-card {
+            background: var(--brand-surface);
+            border: 1px solid var(--brand-line);
+            border-radius: 1.5rem;
+            box-shadow: 0 10px 30px -18px rgba(39, 56, 40, 0.22);
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .exercise-card:hover {
+            border-color: rgba(39, 56, 40, 0.2);
+            box-shadow: 0 16px 36px -20px rgba(39, 56, 40, 0.26);
+        }
+
+        .section-strip {
+            background: #ffffff;
+            border: 1px solid var(--brand-line);
+            border-radius: 1.35rem;
+            box-shadow: 0 8px 24px -20px rgba(39, 56, 40, 0.25);
+        }
+
         .stamp-done {
-            transform: rotate(-4deg);
-            border: 2px solid #16a34a;
-            color: #15803d;
+            transform: rotate(-2deg);
+            border: 1px solid rgba(22, 163, 74, 0.35);
+            color: #166534;
             background: #f0fdf4;
         }
 
-        /* Animated marching ants border */
         @keyframes ants {
             0% { background-position: 0 0, 0 100%, 0 0, 100% 0; }
             100% { background-position: 20px 0, -20px 100%, 0 -20px, 100% 20px; }
@@ -104,7 +121,6 @@
             animation: ants 0.6s linear infinite;
         }
 
-        /* White corner brackets around Photoshop mask thumbnail */
         .mask-brackets {
             position: relative;
             padding: 2px;
@@ -123,35 +139,34 @@
             );
         }
 
-        /* Custom right-click context menu */
         .context-menu {
             position: fixed;
             z-index: 60;
-            min-width: 220px;
+            min-width: 224px;
             background: #ffffff;
-            border: 1px solid #e2e8f0;
-            border-radius: 0.75rem;
-            box-shadow: 0 14px 32px rgba(15, 23, 42, 0.16);
-            padding: 0.35rem;
+            border: 1px solid rgba(39, 56, 40, 0.14);
+            border-radius: 1rem;
+            box-shadow: 0 18px 40px -12px rgba(30, 36, 32, 0.25);
+            padding: 0.4rem;
         }
         .context-menu button {
             width: 100%;
             text-align: left;
-            padding: 0.45rem 0.75rem;
+            padding: 0.5rem 0.75rem;
             font-size: 0.8rem;
-            font-weight: 600;
-            color: #1e293b;
-            border-radius: 0.5rem;
+            font-weight: 500;
+            color: #1e2420;
+            border-radius: 0.6rem;
             display: flex;
             align-items: center;
             justify-content: space-between;
             transition: background 0.12s;
         }
         .context-menu button:hover:not(:disabled) {
-            background: #f1f5f9;
+            background: #f3f6f2;
         }
         .context-menu button:disabled {
-            opacity: 0.45;
+            opacity: 0.4;
             cursor: not-allowed;
         }
 
@@ -159,155 +174,95 @@
             user-select: none;
             -webkit-user-select: none;
         }
-
-        /* Subtle brand banner styling */
-        .brand-banner {
-            background: var(--brand-banner-bg);
-            color: var(--brand-banner-text);
-            position: relative;
-            overflow: hidden;
-        }
-        .brand-banner::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 4px;
-            background: var(--brand-gradient);
-        }
     </style>
 </head>
-<body class="text-[#1F2220] antialiased">
+<body class="antialiased selection:bg-[#E0FE8B] selection:text-[#273828]">
 
-    <!-- Access Gate Modal (Nombre + Clave validados en Google Sheet) -->
-  <!-- Access Gate Modal (Solo Clave validada en Google Sheet) -->
-    <div id="access-gate" class="fixed inset-0 z-[100] bg-[#1F2220]/80 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="w-full max-w-md bg-white rounded-3xl border border-[#273828]/15 shadow-2xl overflow-hidden">
-            <!-- Top Brand Strip -->
-            <div class="brand-banner px-6 py-5 flex items-center gap-3.5">
-                <img src="./logo.png" alt="BODEGA.STUDIO" class="w-12 h-12 rounded-xl object-cover shrink-0 border border-[#E0FE8B]/40" />
+    <!-- Access Gate Modal (Solo Clave validada en Google Sheet) -->
+    <div id="access-gate" class="fixed inset-0 z-[100] bg-[#1e2420]/55 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="w-full max-w-md bg-white rounded-3xl border border-[#273828]/12 shadow-[0_24px_70px_-20px_rgba(30,36,32,0.45)] overflow-hidden">
+            <div class="px-6 py-5 bg-[#273828] text-white flex items-center gap-3.5">
+                <img src="./logo.png" alt="BODEGA.STUDIO" class="w-11 h-11 rounded-2xl object-cover shrink-0 ring-1 ring-[#E0FE8B]/40" />
                 <div>
-                    <p class="text-[11px] font-bold uppercase tracking-wider text-[#E0FE8B] font-sans">BODEGA<span class="opacity-80">.STUDIO</span> • Aula Digital</p>
-                    <h2 class="font-display font-bold text-2xl text-white leading-tight tracking-wide">Acceso al Cuaderno</h2>
+                    <p class="text-[11px] font-medium tracking-wide text-[#E0FE8B]">BODEGA.STUDIO · Aula Digital</p>
+                    <h2 class="font-display font-bold text-xl tracking-tight leading-tight">Acceso al cuaderno</h2>
                 </div>
             </div>
 
             <div class="p-6 space-y-4">
-                <p class="text-xs sm:text-sm text-[#1F2220]/80 leading-relaxed font-sans">
-                    <strong class="text-[#273828]">¡Hola! Soy Zipper.</strong> Escribe tu clave de acceso para desbloquear los 15 ejercicios interactivos de Photoshop e Illustrator.
+                <p class="text-sm text-[#5c665f] leading-relaxed">
+                    <span class="font-semibold text-[#1e2420]">Hola, soy Zipper.</span> Escribe tu clave para abrir los 15 ejercicios interactivos de Photoshop e Illustrator.
                 </p>
 
-                <form id="access-form" class="space-y-3">
+                <form id="access-form" class="space-y-3.5">
                     <div>
-                        <label for="access-input" class="block text-[11px] font-bold uppercase tracking-wider text-[#273828]/70 mb-1.5 font-sans">Clave de acceso</label>
-                        <input id="access-input" type="password" placeholder="Tu clave aquí" autocomplete="off"
-                            class="w-full px-4 py-3 rounded-xl border border-[#273828]/25 text-sm font-bold tracking-wider text-[#1F2220] font-sans focus:outline-none focus:ring-2 focus:ring-[#E0FE8B] focus:border-[#273828] uppercase" />
+                        <label for="access-input" class="block text-xs font-medium text-[#5c665f] mb-1.5">Clave de acceso</label>
+                        <input id="access-input" type="password" placeholder="Ej. VAL-2027" autocomplete="off"
+                            class="w-full px-4 py-3 rounded-2xl border border-[#273828]/15 bg-[#fafbfa] text-sm font-mono font-semibold tracking-wider text-[#1e2420] focus:outline-none focus:ring-2 focus:ring-[#E0FE8B] focus:border-[#273828]/40 uppercase transition" />
                     </div>
-                    <p id="access-error" class="hidden text-xs font-semibold text-rose-700 bg-rose-50 border border-rose-200 px-3 py-2 rounded-xl"></p>
+                    <p id="access-error" class="hidden text-xs font-medium text-rose-700 bg-rose-50/90 border border-rose-200 px-3.5 py-2.5 rounded-2xl"></p>
                     <button id="access-submit" type="submit"
-                        class="w-full py-3 rounded-xl bg-[#E0FE8B] hover:bg-[#d5f773] text-[#273828] font-display font-bold text-lg tracking-wide transition shadow-sm border border-[#273828]/15">
+                        class="w-full py-3 rounded-2xl bg-[#E0FE8B] hover:bg-[#d7f87a] text-[#273828] font-display font-bold text-sm tracking-tight transition shadow-sm">
                         Entrar al cuaderno
                     </button>
                 </form>
 
-                <div class="flex items-center justify-between text-[11px] text-[#273828]/60 pt-1 border-t border-slate-100 font-sans">
-                    <span>Acceso exclusivo para alumnos inscritos</span>
-                    <span id="access-student-badge">BODEGA.STUDIO</span>
+                <div class="flex items-center justify-between text-[11px] text-[#5c665f] pt-3 border-t border-[#273828]/10">
+                    <span>Solo alumnos inscritos</span>
+                    <span id="access-student-badge" class="font-mono">BODEGA.STUDIO</span>
                 </div>
             </div>
         </div>
     </div>
 
-            <div class="p-6 space-y-4">
-                <p class="text-xs sm:text-sm text-[#1F2220]/80 leading-relaxed font-sans">
-                    <strong class="text-[#273828]">¡Hola! Soy Zipper.</strong> Escribe tu nombre registrado y tu clave de alumno para desbloquear los 15 ejercicios interactivos de Photoshop e Illustrator.
-                </p>
-
-                <form id="access-form" class="space-y-3">
-                    <div>
-                        <label for="access-name" class="block text-[11px] font-bold uppercase tracking-wider text-[#273828]/70 mb-1.5 font-sans">Nombre del alumno</label>
-                        <input id="access-name" type="text" placeholder="Ej. Valeria Gómez" autocomplete="name"
-                            class="w-full px-4 py-3 rounded-xl border border-[#273828]/25 text-sm font-semibold text-[#1F2220] font-sans focus:outline-none focus:ring-2 focus:ring-[#E0FE8B] focus:border-[#273828]" />
-                    </div>
-                    <div>
-                        <label for="access-input" class="block text-[11px] font-bold uppercase tracking-wider text-[#273828]/70 mb-1.5 font-sans">Clave de acceso</label>
-                        <input id="access-input" type="password" placeholder="Tu clave aquí" autocomplete="off"
-                            class="w-full px-4 py-3 rounded-xl border border-[#273828]/25 text-sm font-bold tracking-wider text-[#1F2220] font-sans focus:outline-none focus:ring-2 focus:ring-[#E0FE8B] focus:border-[#273828] uppercase" />
-                    </div>
-                    <p id="access-error" class="hidden text-xs font-semibold text-rose-700 bg-rose-50 border border-rose-200 px-3 py-2 rounded-xl"></p>
-                    <button id="access-submit" type="submit"
-                        class="w-full py-3 rounded-xl bg-[#E0FE8B] hover:bg-[#d5f773] text-[#273828] font-display font-bold text-lg tracking-wide transition shadow-sm border border-[#273828]/15">
-                        Entrar al cuaderno
-                    </button>
-                </form>
-
-                <div class="flex items-center justify-between text-[11px] text-[#273828]/60 pt-1 border-t border-slate-100 font-sans">
-                    <span>Acceso exclusivo para alumnos inscritos</span>
-                    <span id="access-student-badge">BODEGA.STUDIO</span>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Sticky Brand Navigation Bar -->
-    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-[#273828]/15">
-        <div class="h-1 w-full" style="background: var(--brand-gradient);"></div>
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-3 pb-3 space-y-3">
+    <!-- Sticky Minimal Navigation Bar -->
+    <header class="sticky top-0 z-40 bg-white/85 backdrop-blur-xl border-b border-[#273828]/10">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3.5 space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-3">
-                <!-- Brand Logo Slot & Title -->
                 <div class="flex items-center gap-3">
-                    <img src="./logo.png" alt="BODEGA.STUDIO" class="w-10 h-10 rounded-xl object-cover shrink-0 border border-[#273828]/20 shadow-sm" title="BODEGA.STUDIO" />
+                    <img src="./logo.png" alt="BODEGA.STUDIO" class="w-9 h-9 rounded-xl object-cover shrink-0 ring-1 ring-[#273828]/15" title="BODEGA.STUDIO" />
                     <div>
-                        <div class="flex items-baseline gap-1.5">
-                            <h1 class="font-display font-bold text-xl text-[#273828] leading-none tracking-wide">BODEGA</h1>
-                            <span class="font-sans font-semibold text-xs text-[#273828]">.STUDIO</span>
-                            <span class="hidden sm:inline-block ml-1.5 px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#E0FE8B] text-[#273828] border border-[#273828]/15 font-sans">Cuaderno Adobe</span>
+                        <div class="flex items-center gap-2">
+                            <h1 class="font-display font-bold text-lg text-[#273828] tracking-tight leading-none">BODEGA.STUDIO</h1>
+                            <span class="px-2 py-0.5 rounded-full text-[11px] font-medium bg-[#f4fed4] text-[#273828] border border-[#273828]/10">Adobe</span>
                         </div>
-                        <p class="text-[11px] text-[#273828]/65 font-sans mt-0.5">Guía práctica interactiva • Ps &amp; Ai</p>
+                        <p class="text-xs text-[#5c665f] mt-0.5">Práctica interactiva · Ps &amp; Ai</p>
                     </div>
                 </div>
 
-                <!-- Base Web Menu Links -->
-                <nav class="hidden md:flex items-center gap-1 text-xs font-semibold text-[#273828]/80 font-sans">
-                    <a href="#bloque-1" class="px-3 py-1.5 rounded-lg hover:bg-[#273828]/10 hover:text-[#273828] transition">Básicos</a>
-                    <a href="#bloque-2" class="px-3 py-1.5 rounded-lg hover:bg-[#273828]/10 hover:text-[#273828] transition">Flujo</a>
-                    <a href="#bloque-3" class="px-3 py-1.5 rounded-lg hover:bg-[#273828]/10 hover:text-[#273828] transition">Máscaras</a>
+                <nav class="hidden md:flex items-center gap-1 text-xs font-medium text-[#5c665f]">
+                    <a href="#bloque-1" class="px-3 py-1.5 rounded-full hover:bg-[#273828]/5 hover:text-[#273828] transition">Básicos</a>
+                    <a href="#bloque-2" class="px-3 py-1.5 rounded-full hover:bg-[#273828]/5 hover:text-[#273828] transition">Flujo</a>
+                    <a href="#bloque-3" class="px-3 py-1.5 rounded-full hover:bg-[#273828]/5 hover:text-[#273828] transition">Máscaras</a>
                 </nav>
 
-                <!-- OS Switcher + Progress Pill -->
                 <div class="flex flex-wrap items-center gap-2">
-                    <div class="inline-flex rounded-xl bg-[#F4F5F2] p-1 border border-[#273828]/15">
-                        <button id="os-win" type="button" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-[#273828] text-[#E0FE8B] shadow-sm transition font-sans">
-                            Win
-                        </button>
-                        <button id="os-mac" type="button" class="px-2.5 py-1 rounded-lg text-xs font-semibold text-[#273828]/70 hover:text-[#273828] transition font-sans">
-                            Mac
-                        </button>
+                    <div class="inline-flex rounded-full bg-[#f4f5f2] p-0.5 border border-[#273828]/10">
+                        <button id="os-win" type="button" class="px-3 py-1 rounded-full text-xs font-semibold bg-[#273828] text-[#E0FE8B] transition">Win</button>
+                        <button id="os-mac" type="button" class="px-3 py-1 rounded-full text-xs font-medium text-[#5c665f] hover:text-[#273828] transition">Mac</button>
                     </div>
 
-                    <div class="flex items-center gap-2 bg-[#273828] border border-[#273828] px-3 py-1.5 rounded-xl">
-                        <span id="progress-text" class="text-xs font-bold text-[#E0FE8B] whitespace-nowrap font-sans">0 / 15</span>
-                        <div class="w-16 sm:w-20 h-2 rounded-full bg-white/15 overflow-hidden">
-                            <div id="progress-bar" class="h-full bg-[#E0FE8B] rounded-full transition-all duration-300" style="width: 0%;"></div>
+                    <div class="flex items-center gap-2.5 bg-[#f4f5f2] border border-[#273828]/10 px-3 py-1.5 rounded-full">
+                        <span id="progress-text" class="text-xs font-mono font-semibold text-[#273828] whitespace-nowrap">0 / 15</span>
+                        <div class="w-16 sm:w-20 h-1.5 rounded-full bg-[#273828]/12 overflow-hidden">
+                            <div id="progress-bar" class="h-full bg-[#273828] rounded-full transition-all duration-300" style="width: 0%;"></div>
                         </div>
                     </div>
                 </div>
             </div>
 
             <!-- Filter Pills -->
-            <div class="flex items-center gap-2 overflow-x-auto pb-0.5 font-sans">
-                <span class="text-[11px] font-bold uppercase tracking-wider text-[#273828]/50 mr-1 shrink-0">FILTRAR:</span>
-                <button type="button" data-filter="all" class="filter-btn px-3 py-1 rounded-full text-xs font-bold bg-[#273828] text-[#E0FE8B] border border-[#273828] shrink-0 transition">
+            <div class="flex items-center gap-1.5 overflow-x-auto pb-0.5">
+                <button type="button" data-filter="all" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#273828] text-[#E0FE8B] shrink-0 transition">
                     Todos (<span id="count-all">15</span>)
                 </button>
-                <button type="button" data-filter="both" class="filter-btn px-3 py-1 rounded-full text-xs font-semibold bg-white text-[#273828] border border-[#273828]/20 hover:border-[#273828]/40 shrink-0 transition">
-                    Ambos (PS / AI)
+                <button type="button" data-filter="both" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-transparent text-[#5c665f] hover:bg-[#273828]/5 hover:text-[#273828] shrink-0 transition">
+                    Ambos
                 </button>
-                <button type="button" data-filter="ai" class="filter-btn px-3 py-1 rounded-full text-xs font-semibold bg-white text-[#273828] border border-[#273828]/20 hover:border-[#273828]/40 shrink-0 transition">
+                <button type="button" data-filter="ai" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-transparent text-[#5c665f] hover:bg-[#273828]/5 hover:text-[#273828] shrink-0 transition">
                     Illustrator
                 </button>
-                <button type="button" data-filter="ps" class="filter-btn px-3 py-1 rounded-full text-xs font-semibold bg-white text-[#273828] border border-[#273828]/20 hover:border-[#273828]/40 shrink-0 transition">
+                <button type="button" data-filter="ps" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-transparent text-[#5c665f] hover:bg-[#273828]/5 hover:text-[#273828] shrink-0 transition">
                     Photoshop
                 </button>
             </div>
@@ -315,510 +270,490 @@
     </header>
 
     <!-- Main Exercises Container -->
-    <main id="exercises-container" class="max-w-5xl mx-auto px-4 sm:px-6 pt-6 space-y-5">
+    <main id="exercises-container" class="max-w-5xl mx-auto px-4 sm:px-6 pt-7 space-y-5">
 
-        <!-- Hero Brand Banner with Zipper Mascot -->
-        <section id="bloque-1" class="brand-banner rounded-2xl p-5 sm:p-6 shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border border-[#273828]">
-            <div class="flex items-center gap-4">
-                <div class="w-14 h-14 rounded-full bg-[#E0FE8B]/15 border border-[#E0FE8B]/35 flex items-center justify-center shrink-0">
-                    <!-- BODEGA.STUDIO Zipper Mascot SVG -->
-                    <svg class="w-10 h-10" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Zipper">
-                        <path d="M18 14C16 10 13 9 11 10" stroke="#E0FE8B" stroke-width="2" stroke-linecap="round"/>
-                        <path d="M30 14C32 10 35 9 37 10" stroke="#E0FE8B" stroke-width="2" stroke-linecap="round"/>
-                        <path d="M19 20C12 14 6 17 7 22C8 26 14 26 19 24" stroke="#E0FE8B" stroke-width="2" stroke-linejoin="round" fill="#E0FE8B" fill-opacity="0.22"/>
-                        <path d="M29 20C36 14 42 17 41 22C40 26 34 26 29 24" stroke="#E0FE8B" stroke-width="2" stroke-linejoin="round" fill="#E0FE8B" fill-opacity="0.22"/>
-                        <circle cx="24" cy="17" r="4.5" fill="#E0FE8B"/>
-                        <ellipse cx="24" cy="27" rx="4" ry="7" fill="#E0FE8B"/>
-                        <path d="M24 34L22.5 39L24 41L25.5 39L24 34Z" fill="#E0FE8B"/>
+        <!-- Hero Section -->
+        <section id="bloque-1" class="section-strip p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div class="flex items-start sm:items-center gap-4">
+                <div class="w-12 h-12 rounded-2xl bg-[#f4fed4] border border-[#273828]/10 flex items-center justify-center shrink-0">
+                    <svg class="w-7 h-7" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Zipper">
+                        <path d="M18 14C16 10 13 9 11 10" stroke="#273828" stroke-width="2.2" stroke-linecap="round"/>
+                        <path d="M30 14C32 10 35 9 37 10" stroke="#273828" stroke-width="2.2" stroke-linecap="round"/>
+                        <path d="M19 20C12 14 6 17 7 22C8 26 14 26 19 24" stroke="#273828" stroke-width="2.2" stroke-linejoin="round" fill="#E0FE8B"/>
+                        <path d="M29 20C36 14 42 17 41 22C40 26 34 26 29 24" stroke="#273828" stroke-width="2.2" stroke-linejoin="round" fill="#E0FE8B"/>
+                        <circle cx="24" cy="17" r="4.5" fill="#273828"/>
+                        <ellipse cx="24" cy="27" rx="4" ry="7" fill="#273828"/>
+                        <path d="M24 34L22.5 39L24 41L25.5 39L24 34Z" fill="#273828"/>
                     </svg>
                 </div>
                 <div class="space-y-1">
-                    <span class="text-[11px] font-bold uppercase tracking-wider text-[#E0FE8B] font-sans">Bloque 1 • Fundamentos y Movimientos</span>
-                    <h2 class="font-display font-bold text-2xl text-white leading-tight tracking-wide">¡A practicar con Zipper!</h2>
-                    <p id="zipper-welcome-msg" class="text-xs sm:text-sm text-white/80 max-w-xl font-sans">
-                        Usa tu teclado y ratón directamente sobre cada hoja blanca. Completa los 15 retos a tu ritmo para dominar lo esencial de Photoshop e Illustrator.
+                    <p class="text-xs font-medium text-[#5c665f]">Bloque 1 · Fundamentos</p>
+                    <h2 class="font-display font-bold text-2xl text-[#273828] tracking-tight leading-snug">Practica a tu ritmo con Zipper</h2>
+                    <p id="zipper-welcome-msg" class="text-sm text-[#5c665f] max-w-2xl leading-relaxed">
+                        Usa tu teclado y ratón directamente sobre cada lienzo. Los 15 ejercicios están pensados para fijar atajos sin fricción.
                     </p>
                 </div>
             </div>
-            <div class="flex items-center gap-2 shrink-0">
-                <span class="px-3 py-1.5 rounded-xl bg-[#E0FE8B] text-[#273828] text-xs font-bold font-sans">15 Retos</span>
-            </div>
+            <span class="px-3.5 py-1.5 rounded-full bg-[#f4fed4] text-[#273828] text-xs font-semibold shrink-0 border border-[#273828]/10">15 retos</span>
         </section>
 
         <!-- 01 Duplicar objetos -->
-        <article data-id="1" data-app="both" class="exercise-card bg-white rounded-2xl border border-[#273828]/15 shadow-sm p-5 sm:p-6 space-y-4">
+        <article data-id="1" data-app="both" class="exercise-card p-6 space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-3">
-                <div class="flex items-center gap-2.5">
-                    <span class="px-2 py-0.5 rounded-md bg-[#273828] text-[#E0FE8B] font-sans font-bold text-xs">01</span>
-                    <h2 class="font-display font-bold text-xl text-[#273828] tracking-wide">Duplicar objetos</h2>
-                    <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#F4F5F2] text-[#273828] border border-[#273828]/15 font-sans">Ambos (PS / AI)</span>
+                <div class="flex items-center gap-3">
+                    <span class="font-mono text-xs font-semibold text-[#5c665f]">01</span>
+                    <h2 class="font-display font-bold text-lg text-[#273828] tracking-tight">Duplicar objetos</h2>
+                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-[#f4f5f2] text-[#5c665f]">PS / AI</span>
                 </div>
                 <div class="flex items-center gap-2">
-                    <span id="stamp-1" class="hidden stamp-done px-2.5 py-0.5 rounded-lg text-xs font-extrabold tracking-wide">✓ COMPLETADO</span>
-                    <button id="reset-1" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-[#273828] bg-white border border-[#273828]/20 hover:bg-[#F4F5F2] font-sans">Reiniciar</button>
+                    <span id="stamp-1" class="hidden stamp-done px-2.5 py-0.5 rounded-full text-[11px] font-semibold">✓ Listo</span>
+                    <button id="reset-1" type="button" class="px-3 py-1.5 rounded-full text-xs font-medium text-[#5c665f] hover:text-[#273828] hover:bg-[#f4f5f2] transition">Reiniciar</button>
                 </div>
             </div>
-            <p class="text-sm text-[#1F2220]/80">
-                Mantén pulsada <kbd class="keycap os-alt">Alt</kbd> y <strong>arrastra la estrella</strong> hacia cualquier lado para crear una copia instantánea.
+            <p class="text-sm text-[#5c665f] leading-relaxed">
+                Mantén <kbd class="keycap os-alt">Alt</kbd> y <span class="text-[#1e2420] font-medium">arrastra la estrella</span> para generar una copia limpia.
             </p>
-            <div class="flex items-center gap-2.5 bg-[#f4fed4]/70 border border-[#273828]/15 rounded-xl px-3.5 py-2 text-xs text-[#273828]">
-                <span class="w-6 h-6 rounded-full bg-[#273828] text-[#E0FE8B] font-extrabold flex items-center justify-center text-[11px] shrink-0">Z</span>
-                <span><strong>Zipper te guía:</strong> Mantén la tecla antes de soltar el clic para que salga la copia azul.</span>
-            </div>
-            <div id="fb-1" class="hidden text-xs font-semibold px-4 py-2.5 rounded-xl border"></div>
-            <div id="board-1" class="dot-board relative h-56 rounded-2xl border border-dashed border-slate-300 overflow-hidden no-select">
+            <div id="fb-1" class="hidden text-xs font-medium px-4 py-2.5 rounded-2xl border"></div>
+            <div id="board-1" class="dot-board relative h-56 rounded-2xl border border-[#273828]/12 overflow-hidden no-select">
                 <div id="ex1-star" class="w-16 h-16 rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 text-white flex items-center justify-center shadow-md cursor-grab active:cursor-grabbing absolute" style="left: 56px; top: 68px; z-index: 2;">
                     <svg class="w-9 h-9 pointer-events-none" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
                 </div>
                 <div id="ex1-clones"></div>
-                <span class="absolute bottom-2.5 left-3.5 text-[11px] text-slate-400 pointer-events-none">Arrastra sin tecla = mover • Con <strong class="os-alt">Alt</strong> = duplicar</span>
+                <span class="absolute bottom-3 left-4 text-[11px] text-[#5c665f]/80 pointer-events-none">Arrastrar = mover · <span class="os-alt font-medium">Alt</span> + arrastrar = duplicar</span>
             </div>
         </article>
 
         <!-- 02 Selección múltiple -->
-        <article data-id="2" data-app="both" class="exercise-card bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 space-y-4">
+        <article data-id="2" data-app="both" class="exercise-card p-6 space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-3">
-                <div class="flex items-center gap-2.5">
-                    <span class="px-2 py-0.5 rounded-md bg-slate-900 text-white font-display font-bold text-xs">02</span>
-                    <h2 class="font-display font-bold text-lg text-slate-900">Selección múltiple</h2>
-                    <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 border border-slate-200">Ambos (PS / AI)</span>
+                <div class="flex items-center gap-3">
+                    <span class="font-mono text-xs font-semibold text-[#5c665f]">02</span>
+                    <h2 class="font-display font-bold text-lg text-[#273828] tracking-tight">Selección múltiple</h2>
+                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-[#f4f5f2] text-[#5c665f]">PS / AI</span>
                 </div>
                 <div class="flex items-center gap-2">
-                    <span id="stamp-2" class="hidden stamp-done px-2.5 py-0.5 rounded-lg text-xs font-extrabold tracking-wide">✓ COMPLETADO</span>
-                    <button id="reset-2" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 bg-white border border-slate-200 hover:bg-slate-50">Reiniciar</button>
+                    <span id="stamp-2" class="hidden stamp-done px-2.5 py-0.5 rounded-full text-[11px] font-semibold">✓ Listo</span>
+                    <button id="reset-2" type="button" class="px-3 py-1.5 rounded-full text-xs font-medium text-[#5c665f] hover:text-[#273828] hover:bg-[#f4f5f2] transition">Reiniciar</button>
                 </div>
             </div>
-            <p class="text-sm text-slate-600">
-                Mantén pulsada <kbd class="keycap">Shift</kbd> y haz <strong>clic en las 3 figuras</strong> para seleccionarlas simultáneamente.
+            <p class="text-sm text-[#5c665f] leading-relaxed">
+                Mantén <kbd class="keycap">Shift</kbd> y haz clic en las 3 figuras para seleccionarlas a la vez.
             </p>
-            <div id="fb-2" class="hidden text-xs font-semibold px-4 py-2.5 rounded-xl border"></div>
-            <div class="dot-board rounded-2xl border border-dashed border-slate-300 p-6 flex flex-wrap items-center justify-center gap-6 no-select">
-                <button type="button" data-shape="0" class="ex2-shape w-24 h-24 rounded-full bg-sky-500 text-white font-bold shadow-sm border-4 border-transparent transition flex items-center justify-center">Círculo</button>
-                <button type="button" data-shape="1" class="ex2-shape w-24 h-24 rounded-2xl bg-indigo-500 text-white font-bold shadow-sm border-4 border-transparent transition flex items-center justify-center">Cuadro</button>
-                <button type="button" data-shape="2" class="ex2-shape w-24 h-24 rounded-lg bg-emerald-500 text-white font-bold shadow-sm border-4 border-transparent transition flex items-center justify-center">Bloque</button>
+            <div id="fb-2" class="hidden text-xs font-medium px-4 py-2.5 rounded-2xl border"></div>
+            <div class="dot-board rounded-2xl border border-[#273828]/12 p-6 flex flex-wrap items-center justify-center gap-6 no-select">
+                <button type="button" data-shape="0" class="ex2-shape w-24 h-24 rounded-full bg-sky-500 text-white font-semibold text-sm shadow-sm border-4 border-transparent transition flex items-center justify-center">Círculo</button>
+                <button type="button" data-shape="1" class="ex2-shape w-24 h-24 rounded-2xl bg-indigo-500 text-white font-semibold text-sm shadow-sm border-4 border-transparent transition flex items-center justify-center">Cuadro</button>
+                <button type="button" data-shape="2" class="ex2-shape w-24 h-24 rounded-xl bg-emerald-500 text-white font-semibold text-sm shadow-sm border-4 border-transparent transition flex items-center justify-center">Bloque</button>
             </div>
         </article>
 
         <!-- 03 Deshacer acción -->
-        <article data-id="3" data-app="both" class="exercise-card bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 space-y-4">
+        <article data-id="3" data-app="both" class="exercise-card p-6 space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-3">
-                <div class="flex items-center gap-2.5">
-                    <span class="px-2 py-0.5 rounded-md bg-slate-900 text-white font-display font-bold text-xs">03</span>
-                    <h2 class="font-display font-bold text-lg text-slate-900">Deshacer acción</h2>
-                    <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 border border-slate-200">Ambos (PS / AI)</span>
+                <div class="flex items-center gap-3">
+                    <span class="font-mono text-xs font-semibold text-[#5c665f]">03</span>
+                    <h2 class="font-display font-bold text-lg text-[#273828] tracking-tight">Deshacer acción</h2>
+                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-[#f4f5f2] text-[#5c665f]">PS / AI</span>
                 </div>
                 <div class="flex items-center gap-2">
-                    <span id="stamp-3" class="hidden stamp-done px-2.5 py-0.5 rounded-lg text-xs font-extrabold tracking-wide">✓ COMPLETADO</span>
-                    <button id="reset-3" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 bg-white border border-slate-200 hover:bg-slate-50">Reiniciar</button>
+                    <span id="stamp-3" class="hidden stamp-done px-2.5 py-0.5 rounded-full text-[11px] font-semibold">✓ Listo</span>
+                    <button id="reset-3" type="button" class="px-3 py-1.5 rounded-full text-xs font-medium text-[#5c665f] hover:text-[#273828] hover:bg-[#f4f5f2] transition">Reiniciar</button>
                 </div>
             </div>
-            <p class="text-sm text-slate-600">
-                Haz clic en <strong>Borrar elemento</strong> y luego pulsa <kbd class="keycap os-ctrl">Ctrl</kbd> + <kbd class="keycap">Z</kbd> para recuperarlo.
+            <p class="text-sm text-[#5c665f] leading-relaxed">
+                Borra el elemento y recupéralo con <kbd class="keycap os-ctrl">Ctrl</kbd> + <kbd class="keycap">Z</kbd>.
             </p>
-            <div id="fb-3" class="hidden text-xs font-semibold px-4 py-2.5 rounded-xl border"></div>
-            <div class="dot-board rounded-2xl border border-dashed border-slate-300 p-6 flex flex-wrap items-center justify-between gap-4">
-                <div id="ex3-box" class="w-24 h-24 rounded-2xl bg-rose-500 text-white font-bold flex items-center justify-center shadow-sm transition">Elemento</div>
-                <button id="ex3-delete" type="button" class="px-4 py-2 rounded-xl text-xs font-bold bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 transition">Borrar elemento</button>
+            <div id="fb-3" class="hidden text-xs font-medium px-4 py-2.5 rounded-2xl border"></div>
+            <div class="dot-board rounded-2xl border border-[#273828]/12 p-6 flex flex-wrap items-center justify-between gap-4">
+                <div id="ex3-box" class="w-24 h-24 rounded-2xl bg-rose-500 text-white font-semibold text-sm flex items-center justify-center shadow-sm transition">Elemento</div>
+                <button id="ex3-delete" type="button" class="px-4 py-2 rounded-full text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200/80 hover:bg-rose-100 transition">Borrar elemento</button>
             </div>
         </article>
 
         <!-- 04 Máscara de recorte en Illustrator -->
-        <article data-id="4" data-app="ai" class="exercise-card bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 space-y-4">
+        <article data-id="4" data-app="ai" class="exercise-card p-6 space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-3">
-                <div class="flex items-center gap-2.5">
-                    <span class="px-2 py-0.5 rounded-md bg-slate-900 text-white font-display font-bold text-xs">04</span>
-                    <h2 class="font-display font-bold text-lg text-slate-900">Máscara de recorte en Illustrator</h2>
-                    <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#330000] text-[#FF9A00]">Illustrator</span>
+                <div class="flex items-center gap-3">
+                    <span class="font-mono text-xs font-semibold text-[#5c665f]">04</span>
+                    <h2 class="font-display font-bold text-lg text-[#273828] tracking-tight">Máscara de recorte en Illustrator</h2>
+                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-[#330000] text-[#FF9A00]">Illustrator</span>
                 </div>
                 <div class="flex items-center gap-2">
-                    <span id="stamp-4" class="hidden stamp-done px-2.5 py-0.5 rounded-lg text-xs font-extrabold tracking-wide">✓ COMPLETADO</span>
-                    <button id="reset-4" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 bg-white border border-slate-200 hover:bg-slate-50">Reiniciar</button>
+                    <span id="stamp-4" class="hidden stamp-done px-2.5 py-0.5 rounded-full text-[11px] font-semibold">✓ Listo</span>
+                    <button id="reset-4" type="button" class="px-3 py-1.5 rounded-full text-xs font-medium text-[#5c665f] hover:text-[#273828] hover:bg-[#f4f5f2] transition">Reiniciar</button>
                 </div>
             </div>
-            <p class="text-sm text-slate-600">
-                Arrastra el <strong>círculo</strong> sobre la imagen, ponlo <strong>delante</strong> con clic derecho → <strong>Enviar delante</strong>, selecciona ambos (<kbd class="keycap">Shift</kbd> + Clic o cuadro de selección) y haz <strong>clic derecho → Crear máscara de recorte</strong>.
+            <p class="text-sm text-[#5c665f] leading-relaxed">
+                Lleva el círculo sobre la imagen, ponlo delante (clic derecho → <span class="text-[#1e2420] font-medium">Enviar delante</span>), selecciona ambos y elige <span class="text-[#1e2420] font-medium">Crear máscara de recorte</span>.
             </p>
-            <div id="fb-4" class="hidden text-xs font-semibold px-4 py-2.5 rounded-xl border"></div>
-            <div id="ex4-stage" class="dot-board relative h-64 rounded-2xl border border-dashed border-slate-300 overflow-hidden no-select">
+            <div id="fb-4" class="hidden text-xs font-medium px-4 py-2.5 rounded-2xl border"></div>
+            <div id="ex4-stage" class="dot-board relative h-64 rounded-2xl border border-[#273828]/12 overflow-hidden no-select">
                 <div id="ex4-marquee" class="hidden absolute border border-sky-500 bg-sky-500/15 pointer-events-none z-40"></div>
-
-                <div id="ex4-art" class="w-40 h-40 rounded-2xl bg-gradient-to-tr from-indigo-600 via-sky-500 to-amber-300 flex items-end p-3 text-white font-bold text-xs shadow-md cursor-grab active:cursor-grabbing absolute" style="left: 220px; top: 38px; z-index: 2;">
-                    Imagen base
-                </div>
-
-                <div id="ex4-shape" class="w-32 h-32 rounded-full border-4 border-amber-400 bg-amber-300/70 flex items-center justify-center text-slate-900 font-bold text-xs shadow cursor-grab active:cursor-grabbing absolute" style="left: 110px; top: 54px; z-index: 1;">
-                    Forma
-                </div>
-
-                <span class="absolute bottom-2.5 left-3.5 text-[11px] text-slate-400 pointer-events-none">Arrastra las piezas • Clic derecho para Enviar delante/detrás • Shift + Clic o arrastra un cuadro para seleccionar ambos</span>
+                <div id="ex4-art" class="w-40 h-40 rounded-2xl bg-gradient-to-tr from-indigo-600 via-sky-500 to-amber-300 flex items-end p-3 text-white font-semibold text-xs shadow-md cursor-grab active:cursor-grabbing absolute" style="left: 220px; top: 38px; z-index: 2;">Imagen base</div>
+                <div id="ex4-shape" class="w-32 h-32 rounded-full border-4 border-amber-400 bg-amber-300/75 flex items-center justify-center text-slate-900 font-semibold text-xs shadow cursor-grab active:cursor-grabbing absolute" style="left: 110px; top: 54px; z-index: 1;">Forma</div>
+                <span class="absolute bottom-3 left-4 text-[11px] text-[#5c665f]/80 pointer-events-none">Arrastra · Clic derecho para orden · Shift + Clic o marco para seleccionar</span>
             </div>
         </article>
 
         <!-- 05 Organizar elementos -->
-        <article data-id="5" data-app="both" class="exercise-card bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 space-y-4">
+        <article data-id="5" data-app="both" class="exercise-card p-6 space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-3">
-                <div class="flex items-center gap-2.5">
-                    <span class="px-2 py-0.5 rounded-md bg-slate-900 text-white font-display font-bold text-xs">05</span>
-                    <h2 class="font-display font-bold text-lg text-slate-900">Organizar elementos</h2>
-                    <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 border border-slate-200">Ambos (PS / AI)</span>
+                <div class="flex items-center gap-3">
+                    <span class="font-mono text-xs font-semibold text-[#5c665f]">05</span>
+                    <h2 class="font-display font-bold text-lg text-[#273828] tracking-tight">Organizar elementos</h2>
+                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-[#f4f5f2] text-[#5c665f]">PS / AI</span>
                 </div>
                 <div class="flex items-center gap-2">
-                    <span id="stamp-5" class="hidden stamp-done px-2.5 py-0.5 rounded-lg text-xs font-extrabold tracking-wide">✓ COMPLETADO</span>
-                    <button id="reset-5" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 bg-white border border-slate-200 hover:bg-slate-50">Reiniciar</button>
+                    <span id="stamp-5" class="hidden stamp-done px-2.5 py-0.5 rounded-full text-[11px] font-semibold">✓ Listo</span>
+                    <button id="reset-5" type="button" class="px-3 py-1.5 rounded-full text-xs font-medium text-[#5c665f] hover:text-[#273828] hover:bg-[#f4f5f2] transition">Reiniciar</button>
                 </div>
             </div>
-            <p class="text-sm text-slate-600">
-                Haz <strong>clic derecho</strong> sobre cualquier tarjeta y usa <strong>Traer al frente / Hacia adelante / Hacia atrás / Enviar detrás</strong> para dejar la pieza <strong>Morada al fondo</strong>.
+            <p class="text-sm text-[#5c665f] leading-relaxed">
+                Clic derecho en una tarjeta para reordenar capas y dejar la pieza <span class="text-[#1e2420] font-medium">Morada al fondo</span>.
             </p>
-            <div id="fb-5" class="hidden text-xs font-semibold px-4 py-2.5 rounded-xl border"></div>
-            <div id="ex5-stage" class="dot-board relative h-52 rounded-2xl border border-dashed border-slate-300 flex items-center justify-center no-select">
-                <div id="ex5-amber" data-ex5="amber" class="ex5-card w-32 h-32 rounded-2xl bg-amber-400 text-slate-900 font-bold flex items-center justify-center shadow cursor-context-menu absolute" style="transform: translate(-38px, -14px); z-index: 1;">Ámbar</div>
-                <div id="ex5-sky" data-ex5="sky" class="ex5-card w-32 h-32 rounded-2xl bg-sky-500 text-white font-bold flex items-center justify-center shadow cursor-context-menu absolute" style="transform: translate(0px, 6px); z-index: 2;">Azul</div>
-                <div id="ex5-purple" data-ex5="purple" class="ex5-card w-32 h-32 rounded-2xl bg-violet-600 text-white font-bold flex items-center justify-center shadow-lg cursor-context-menu absolute" style="transform: translate(38px, 24px); z-index: 3;">Morada</div>
+            <div id="fb-5" class="hidden text-xs font-medium px-4 py-2.5 rounded-2xl border"></div>
+            <div id="ex5-stage" class="dot-board relative h-52 rounded-2xl border border-[#273828]/12 flex items-center justify-center no-select">
+                <div id="ex5-amber" data-ex5="amber" class="ex5-card w-32 h-32 rounded-2xl bg-amber-400 text-slate-900 font-semibold flex items-center justify-center shadow cursor-context-menu absolute" style="transform: translate(-38px, -14px); z-index: 1;">Ámbar</div>
+                <div id="ex5-sky" data-ex5="sky" class="ex5-card w-32 h-32 rounded-2xl bg-sky-500 text-white font-semibold flex items-center justify-center shadow cursor-context-menu absolute" style="transform: translate(0px, 6px); z-index: 2;">Azul</div>
+                <div id="ex5-purple" data-ex5="purple" class="ex5-card w-32 h-32 rounded-2xl bg-violet-600 text-white font-semibold flex items-center justify-center shadow-lg cursor-context-menu absolute" style="transform: translate(38px, 24px); z-index: 3;">Morada</div>
             </div>
         </article>
 
         <!-- 06 Desplazarse por el lienzo -->
-        <article data-id="6" data-app="both" class="exercise-card bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 space-y-4">
+        <article data-id="6" data-app="both" class="exercise-card p-6 space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-3">
-                <div class="flex items-center gap-2.5">
-                    <span class="px-2 py-0.5 rounded-md bg-slate-900 text-white font-display font-bold text-xs">06</span>
-                    <h2 class="font-display font-bold text-lg text-slate-900">Desplazarse por el lienzo</h2>
-                    <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 border border-slate-200">Ambos (PS / AI)</span>
+                <div class="flex items-center gap-3">
+                    <span class="font-mono text-xs font-semibold text-[#5c665f]">06</span>
+                    <h2 class="font-display font-bold text-lg text-[#273828] tracking-tight">Desplazarse por el lienzo</h2>
+                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-[#f4f5f2] text-[#5c665f]">PS / AI</span>
                 </div>
                 <div class="flex items-center gap-2">
-                    <span id="stamp-6" class="hidden stamp-done px-2.5 py-0.5 rounded-lg text-xs font-extrabold tracking-wide">✓ COMPLETADO</span>
-                    <button id="reset-6" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 bg-white border border-slate-200 hover:bg-slate-50">Reiniciar</button>
+                    <span id="stamp-6" class="hidden stamp-done px-2.5 py-0.5 rounded-full text-[11px] font-semibold">✓ Listo</span>
+                    <button id="reset-6" type="button" class="px-3 py-1.5 rounded-full text-xs font-medium text-[#5c665f] hover:text-[#273828] hover:bg-[#f4f5f2] transition">Reiniciar</button>
                 </div>
             </div>
-            <p class="text-sm text-slate-600">
-                Mantén <kbd class="keycap">Espacio</kbd> y <strong>arrastra el lienzo</strong> hacia la izquierda para descubrir la insignia oculta a la derecha.
+            <p class="text-sm text-[#5c665f] leading-relaxed">
+                Mantén <kbd class="keycap">Espacio</kbd> y arrastra hacia la izquierda para encontrar la insignia final.
             </p>
-            <div id="fb-6" class="hidden text-xs font-semibold px-4 py-2.5 rounded-xl border"></div>
-            <div id="ex6-viewport" class="dot-board relative h-52 rounded-2xl border border-dashed border-slate-300 overflow-hidden cursor-default no-select">
+            <div id="fb-6" class="hidden text-xs font-medium px-4 py-2.5 rounded-2xl border"></div>
+            <div id="ex6-viewport" class="dot-board relative h-52 rounded-2xl border border-[#273828]/12 overflow-hidden cursor-default no-select">
                 <div id="ex6-world" class="relative w-[960px] h-full" style="transform: translateX(0px);">
-                    <div class="absolute left-8 top-16 px-4 py-2 rounded-xl bg-slate-100 border border-slate-300 text-xs font-bold text-slate-600">Inicio del lienzo →</div>
-                    <div class="absolute right-10 top-14 px-5 py-3 rounded-2xl bg-emerald-500 text-white font-bold text-sm shadow">★ ¡Meta encontrada!</div>
+                    <div class="absolute left-8 top-16 px-4 py-2 rounded-full bg-white border border-[#273828]/12 text-xs font-medium text-[#5c665f]">Inicio del lienzo →</div>
+                    <div class="absolute right-10 top-14 px-5 py-3 rounded-2xl bg-emerald-600 text-white font-semibold text-sm shadow-sm">★ ¡Meta encontrada!</div>
                 </div>
             </div>
         </article>
 
         <!-- 07 Zoom con ratón -->
-        <article data-id="7" data-app="both" class="exercise-card bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 space-y-4">
+        <article data-id="7" data-app="both" class="exercise-card p-6 space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-3">
-                <div class="flex items-center gap-2.5">
-                    <span class="px-2 py-0.5 rounded-md bg-slate-900 text-white font-display font-bold text-xs">07</span>
-                    <h2 class="font-display font-bold text-lg text-slate-900">Zoom con ratón</h2>
-                    <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 border border-slate-200">Ambos (PS / AI)</span>
+                <div class="flex items-center gap-3">
+                    <span class="font-mono text-xs font-semibold text-[#5c665f]">07</span>
+                    <h2 class="font-display font-bold text-lg text-[#273828] tracking-tight">Zoom con ratón</h2>
+                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-[#f4f5f2] text-[#5c665f]">PS / AI</span>
                 </div>
                 <div class="flex items-center gap-2">
-                    <span id="stamp-7" class="hidden stamp-done px-2.5 py-0.5 rounded-lg text-xs font-extrabold tracking-wide">✓ COMPLETADO</span>
-                    <button id="reset-7" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 bg-white border border-slate-200 hover:bg-slate-50">Reiniciar</button>
+                    <span id="stamp-7" class="hidden stamp-done px-2.5 py-0.5 rounded-full text-[11px] font-semibold">✓ Listo</span>
+                    <button id="reset-7" type="button" class="px-3 py-1.5 rounded-full text-xs font-medium text-[#5c665f] hover:text-[#273828] hover:bg-[#f4f5f2] transition">Reiniciar</button>
                 </div>
             </div>
-            <p class="text-sm text-slate-600">
-                Mantén <kbd class="keycap os-alt">Alt</kbd> y gira la <strong>rueda del ratón</strong> sobre el lienzo hasta alcanzar <strong>150% o más</strong>.
+            <p class="text-sm text-[#5c665f] leading-relaxed">
+                Mantén <kbd class="keycap os-alt">Alt</kbd> y gira la rueda hasta llegar a <span class="text-[#1e2420] font-medium">150% o más</span>.
             </p>
-            <div id="fb-7" class="hidden text-xs font-semibold px-4 py-2.5 rounded-xl border"></div>
-            <div id="ex7-box" class="dot-board relative h-52 rounded-2xl border border-dashed border-slate-300 flex items-center justify-center overflow-hidden no-select">
-                <div id="ex7-target" class="px-6 py-4 rounded-2xl bg-sky-600 text-white font-bold shadow transition-transform duration-75" style="transform: scale(1);">Zoom: <span id="ex7-pct">100%</span></div>
+            <div id="fb-7" class="hidden text-xs font-medium px-4 py-2.5 rounded-2xl border"></div>
+            <div id="ex7-box" class="dot-board relative h-52 rounded-2xl border border-[#273828]/12 flex items-center justify-center overflow-hidden no-select">
+                <div id="ex7-target" class="px-6 py-4 rounded-2xl bg-[#273828] text-[#E0FE8B] font-mono font-semibold text-sm shadow-sm transition-transform duration-75" style="transform: scale(1);">Zoom: <span id="ex7-pct">100%</span></div>
             </div>
         </article>
 
-        <!-- 08 Escalar proporcional -->
-        <section id="bloque-2" class="brand-banner rounded-2xl px-5 py-4 shadow-sm flex items-center justify-between gap-3 border border-[#273828]">
+        <!-- Bloque 2 -->
+        <section id="bloque-2" class="section-strip px-6 py-4 flex flex-wrap items-center justify-between gap-3">
             <div>
-                <span class="text-[11px] font-bold uppercase tracking-wider text-[#E0FE8B] font-sans">Bloque 2 • Flujo y Productividad</span>
-                <h2 class="font-display font-bold text-xl text-white tracking-wide">Atajos clave para editar más rápido</h2>
+                <p class="text-xs font-medium text-[#5c665f]">Bloque 2 · Flujo</p>
+                <h2 class="font-display font-bold text-xl text-[#273828] tracking-tight">Atajos para editar sin fricción</h2>
             </div>
-            <span class="text-xs font-semibold text-[#E0FE8B] hidden sm:inline font-sans">Zipper: ¡No olvides guardar con Ctrl/Cmd + S!</span>
+            <span class="text-xs text-[#5c665f] font-mono">Ctrl/Cmd + S para guardar</span>
         </section>
 
-        <article data-id="8" data-app="both" class="exercise-card bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 space-y-4">
+        <!-- 08 Escalar proporcional -->
+        <article data-id="8" data-app="both" class="exercise-card p-6 space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-3">
-                <div class="flex items-center gap-2.5">
-                    <span class="px-2 py-0.5 rounded-md bg-slate-900 text-white font-display font-bold text-xs">08</span>
-                    <h2 class="font-display font-bold text-lg text-slate-900">Escalar proporcional</h2>
-                    <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 border border-slate-200">Ambos (PS / AI)</span>
+                <div class="flex items-center gap-3">
+                    <span class="font-mono text-xs font-semibold text-[#5c665f]">08</span>
+                    <h2 class="font-display font-bold text-lg text-[#273828] tracking-tight">Escalar proporcional</h2>
+                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-[#f4f5f2] text-[#5c665f]">PS / AI</span>
                 </div>
                 <div class="flex items-center gap-2">
-                    <span id="stamp-8" class="hidden stamp-done px-2.5 py-0.5 rounded-lg text-xs font-extrabold tracking-wide">✓ COMPLETADO</span>
-                    <button id="reset-8" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 bg-white border border-slate-200 hover:bg-slate-50">Reiniciar</button>
+                    <span id="stamp-8" class="hidden stamp-done px-2.5 py-0.5 rounded-full text-[11px] font-semibold">✓ Listo</span>
+                    <button id="reset-8" type="button" class="px-3 py-1.5 rounded-full text-xs font-medium text-[#5c665f] hover:text-[#273828] hover:bg-[#f4f5f2] transition">Reiniciar</button>
                 </div>
             </div>
-            <p class="text-sm text-slate-600">
-                Mantén <kbd class="keycap">Shift</kbd> y <strong>arrastra la esquina inferior derecha</strong> del logo para escalarlo sin deformar.
+            <p class="text-sm text-[#5c665f] leading-relaxed">
+                Mantén <kbd class="keycap">Shift</kbd> y arrastra la esquina inferior derecha sin deformar el logo.
             </p>
-            <div id="fb-8" class="hidden text-xs font-semibold px-4 py-2.5 rounded-xl border"></div>
-            <div class="dot-board h-56 rounded-2xl border border-dashed border-slate-300 flex items-center justify-center no-select">
-                <div id="ex8-box" class="relative bg-indigo-600 text-white font-bold rounded-2xl flex items-center justify-center shadow" style="width: 110px; height: 110px;">
+            <div id="fb-8" class="hidden text-xs font-medium px-4 py-2.5 rounded-2xl border"></div>
+            <div class="dot-board h-56 rounded-2xl border border-[#273828]/12 flex items-center justify-center no-select">
+                <div id="ex8-box" class="relative bg-[#273828] text-[#E0FE8B] font-display font-bold rounded-2xl flex items-center justify-center shadow-sm" style="width: 110px; height: 110px;">
                     LOGO
-                    <button id="ex8-handle" type="button" class="w-4 h-4 rounded-sm bg-white border-2 border-indigo-700 absolute -right-2 -bottom-2 cursor-nwse-resize" title="Arrastra esquina"></button>
+                    <button id="ex8-handle" type="button" class="w-4 h-4 rounded-md bg-white border-2 border-[#273828] absolute -right-2 -bottom-2 cursor-nwse-resize" title="Arrastra esquina"></button>
                 </div>
             </div>
         </article>
 
         <!-- 09 Deseleccionar -->
-        <article data-id="9" data-app="ps" class="exercise-card bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 space-y-4">
+        <article data-id="9" data-app="ps" class="exercise-card p-6 space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-3">
-                <div class="flex items-center gap-2.5">
-                    <span class="px-2 py-0.5 rounded-md bg-slate-900 text-white font-display font-bold text-xs">09</span>
-                    <h2 class="font-display font-bold text-lg text-slate-900">Deseleccionar</h2>
-                    <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#001E36] text-[#31A8FF]">Photoshop</span>
+                <div class="flex items-center gap-3">
+                    <span class="font-mono text-xs font-semibold text-[#5c665f]">09</span>
+                    <h2 class="font-display font-bold text-lg text-[#273828] tracking-tight">Deseleccionar</h2>
+                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-[#001E36] text-[#31A8FF]">Photoshop</span>
                 </div>
                 <div class="flex items-center gap-2">
-                    <span id="stamp-9" class="hidden stamp-done px-2.5 py-0.5 rounded-lg text-xs font-extrabold tracking-wide">✓ COMPLETADO</span>
-                    <button id="reset-9" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 bg-white border border-slate-200 hover:bg-slate-50">Reiniciar</button>
+                    <span id="stamp-9" class="hidden stamp-done px-2.5 py-0.5 rounded-full text-[11px] font-semibold">✓ Listo</span>
+                    <button id="reset-9" type="button" class="px-3 py-1.5 rounded-full text-xs font-medium text-[#5c665f] hover:text-[#273828] hover:bg-[#f4f5f2] transition">Reiniciar</button>
                 </div>
             </div>
-            <p class="text-sm text-slate-600">
-                Pulsa <kbd class="keycap os-ctrl">Ctrl</kbd> + <kbd class="keycap">D</kbd> para quitar la selección activa.
+            <p class="text-sm text-[#5c665f] leading-relaxed">
+                Pulsa <kbd class="keycap os-ctrl">Ctrl</kbd> + <kbd class="keycap">D</kbd> para limpiar la selección activa.
             </p>
-            <div id="fb-9" class="hidden text-xs font-semibold px-4 py-2.5 rounded-xl border"></div>
-            <div class="dot-board h-40 rounded-2xl border border-dashed border-slate-300 flex items-center justify-center">
-                <div id="ex9-marquee" class="marching-ants px-8 py-5 rounded-xl bg-sky-50 text-sky-900 font-semibold text-sm">Selección activa</div>
+            <div id="fb-9" class="hidden text-xs font-medium px-4 py-2.5 rounded-2xl border"></div>
+            <div class="dot-board h-40 rounded-2xl border border-[#273828]/12 flex items-center justify-center">
+                <div id="ex9-marquee" class="marching-ants px-8 py-5 rounded-2xl bg-sky-50/70 text-sky-950 font-medium text-sm">Selección activa</div>
             </div>
         </article>
 
         <!-- 10 Copiar y pegar en el mismo sitio -->
-        <article data-id="10" data-app="ai" class="exercise-card bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 space-y-4">
+        <article data-id="10" data-app="ai" class="exercise-card p-6 space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-3">
-                <div class="flex items-center gap-2.5">
-                    <span class="px-2 py-0.5 rounded-md bg-slate-900 text-white font-display font-bold text-xs">10</span>
-                    <h2 class="font-display font-bold text-lg text-slate-900">Copiar y pegar en el mismo sitio</h2>
-                    <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#330000] text-[#FF9A00]">Illustrator</span>
+                <div class="flex items-center gap-3">
+                    <span class="font-mono text-xs font-semibold text-[#5c665f]">10</span>
+                    <h2 class="font-display font-bold text-lg text-[#273828] tracking-tight">Copiar y pegar en el mismo sitio</h2>
+                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-[#330000] text-[#FF9A00]">Illustrator</span>
                 </div>
                 <div class="flex items-center gap-2">
-                    <span id="stamp-10" class="hidden stamp-done px-2.5 py-0.5 rounded-lg text-xs font-extrabold tracking-wide">✓ COMPLETADO</span>
-                    <button id="reset-10" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 bg-white border border-slate-200 hover:bg-slate-50">Reiniciar</button>
+                    <span id="stamp-10" class="hidden stamp-done px-2.5 py-0.5 rounded-full text-[11px] font-semibold">✓ Listo</span>
+                    <button id="reset-10" type="button" class="px-3 py-1.5 rounded-full text-xs font-medium text-[#5c665f] hover:text-[#273828] hover:bg-[#f4f5f2] transition">Reiniciar</button>
                 </div>
             </div>
-            <p class="text-sm text-slate-600">
-                Pulsa <kbd class="keycap os-ctrl">Ctrl</kbd> + <kbd class="keycap">C</kbd> y luego <kbd class="keycap os-ctrl">Ctrl</kbd> + <kbd class="keycap">F</kbd> para pegar un clon exacto encima.
+            <p class="text-sm text-[#5c665f] leading-relaxed">
+                Pulsa <kbd class="keycap os-ctrl">Ctrl</kbd> + <kbd class="keycap">C</kbd> y luego <kbd class="keycap os-ctrl">Ctrl</kbd> + <kbd class="keycap">F</kbd>.
             </p>
-            <div id="fb-10" class="hidden text-xs font-semibold px-4 py-2.5 rounded-xl border"></div>
-            <div class="dot-board h-40 rounded-2xl border border-dashed border-slate-300 flex items-center justify-center gap-6">
+            <div id="fb-10" class="hidden text-xs font-medium px-4 py-2.5 rounded-2xl border"></div>
+            <div class="dot-board h-40 rounded-2xl border border-[#273828]/12 flex items-center justify-center gap-6">
                 <div class="relative w-24 h-24">
-                    <div class="w-24 h-24 rounded-2xl bg-amber-500 text-white font-bold flex items-center justify-center ring-4 ring-amber-200 absolute inset-0">Vector</div>
-                    <div id="ex10-clone" class="hidden w-24 h-24 rounded-2xl bg-orange-600/90 text-white font-bold flex items-center justify-center border-2 border-white shadow-lg absolute inset-0" style="transform: translate(6px, -6px);">Clon</div>
+                    <div class="w-24 h-24 rounded-2xl bg-amber-500 text-white font-semibold flex items-center justify-center ring-4 ring-amber-100 absolute inset-0">Vector</div>
+                    <div id="ex10-clone" class="hidden w-24 h-24 rounded-2xl bg-orange-600/95 text-white font-semibold flex items-center justify-center border-2 border-white shadow-lg absolute inset-0" style="transform: translate(6px, -6px);">Clon</div>
                 </div>
-                <span id="ex10-badge" class="text-xs font-bold text-slate-500">Esperando copia…</span>
+                <span id="ex10-badge" class="text-xs text-[#5c665f]">Esperando copia…</span>
             </div>
         </article>
 
         <!-- 11 Agrupar y desagrupar -->
-        <article data-id="11" data-app="both" class="exercise-card bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 space-y-4">
+        <article data-id="11" data-app="both" class="exercise-card p-6 space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-3">
-                <div class="flex items-center gap-2.5">
-                    <span class="px-2 py-0.5 rounded-md bg-slate-900 text-white font-display font-bold text-xs">11</span>
-                    <h2 class="font-display font-bold text-lg text-slate-900">Agrupar y desagrupar</h2>
-                    <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 border border-slate-200">Ambos (PS / AI)</span>
+                <div class="flex items-center gap-3">
+                    <span class="font-mono text-xs font-semibold text-[#5c665f]">11</span>
+                    <h2 class="font-display font-bold text-lg text-[#273828] tracking-tight">Agrupar y desagrupar</h2>
+                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-[#f4f5f2] text-[#5c665f]">PS / AI</span>
                 </div>
                 <div class="flex items-center gap-2">
-                    <span id="stamp-11" class="hidden stamp-done px-2.5 py-0.5 rounded-lg text-xs font-extrabold tracking-wide">✓ COMPLETADO</span>
-                    <button id="reset-11" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 bg-white border border-slate-200 hover:bg-slate-50">Reiniciar</button>
+                    <span id="stamp-11" class="hidden stamp-done px-2.5 py-0.5 rounded-full text-[11px] font-semibold">✓ Listo</span>
+                    <button id="reset-11" type="button" class="px-3 py-1.5 rounded-full text-xs font-medium text-[#5c665f] hover:text-[#273828] hover:bg-[#f4f5f2] transition">Reiniciar</button>
                 </div>
             </div>
-            <p class="text-sm text-slate-600">
-                Haz clic en ambas piezas (o pulsa <kbd class="keycap os-ctrl">Ctrl</kbd> + <kbd class="keycap">G</kbd> para agruparlas) y <strong>muévelas juntas</strong>. También puedes desagrupar con <kbd class="keycap">Shift</kbd> + <kbd class="keycap os-ctrl">Ctrl</kbd> + <kbd class="keycap">G</kbd>.
+            <p class="text-sm text-[#5c665f] leading-relaxed">
+                Agrupa con <kbd class="keycap os-ctrl">Ctrl</kbd> + <kbd class="keycap">G</kbd> y mueve ambas piezas juntas. Desagrupa con <kbd class="keycap">Shift</kbd> + <kbd class="keycap os-ctrl">Ctrl</kbd> + <kbd class="keycap">G</kbd>.
             </p>
-            <div id="fb-11" class="hidden text-xs font-semibold px-4 py-2.5 rounded-xl border"></div>
-            <div id="ex11-stage" class="dot-board relative h-44 rounded-2xl border border-dashed border-slate-300 overflow-hidden no-select">
+            <div id="fb-11" class="hidden text-xs font-medium px-4 py-2.5 rounded-2xl border"></div>
+            <div id="ex11-stage" class="dot-board relative h-44 rounded-2xl border border-[#273828]/12 overflow-hidden no-select">
                 <div id="ex11-group" class="flex items-center gap-3 p-3 rounded-2xl border-2 border-dashed border-transparent transition cursor-grab active:cursor-grabbing absolute" style="left: 48px; top: 44px;">
-                    <div id="ex11-a" class="w-16 h-16 rounded-xl bg-teal-500 text-white font-bold flex items-center justify-center shadow">A</div>
-                    <div id="ex11-b" class="w-16 h-16 rounded-xl bg-cyan-600 text-white font-bold flex items-center justify-center shadow">B</div>
+                    <div id="ex11-a" class="w-16 h-16 rounded-xl bg-teal-600 text-white font-semibold flex items-center justify-center shadow-sm">A</div>
+                    <div id="ex11-b" class="w-16 h-16 rounded-xl bg-cyan-700 text-white font-semibold flex items-center justify-center shadow-sm">B</div>
                 </div>
             </div>
         </article>
 
         <!-- 12 Invertir máscara -->
-        <article data-id="12" data-app="ps" class="exercise-card bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 space-y-4">
+        <article data-id="12" data-app="ps" class="exercise-card p-6 space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-3">
-                <div class="flex items-center gap-2.5">
-                    <span class="px-2 py-0.5 rounded-md bg-slate-900 text-white font-display font-bold text-xs">12</span>
-                    <h2 class="font-display font-bold text-lg text-slate-900">Invertir máscara</h2>
-                    <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#001E36] text-[#31A8FF]">Photoshop</span>
+                <div class="flex items-center gap-3">
+                    <span class="font-mono text-xs font-semibold text-[#5c665f]">12</span>
+                    <h2 class="font-display font-bold text-lg text-[#273828] tracking-tight">Invertir máscara</h2>
+                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-[#001E36] text-[#31A8FF]">Photoshop</span>
                 </div>
                 <div class="flex items-center gap-2">
-                    <span id="stamp-12" class="hidden stamp-done px-2.5 py-0.5 rounded-lg text-xs font-extrabold tracking-wide">✓ COMPLETADO</span>
-                    <button id="reset-12" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 bg-white border border-slate-200 hover:bg-slate-50">Reiniciar</button>
+                    <span id="stamp-12" class="hidden stamp-done px-2.5 py-0.5 rounded-full text-[11px] font-semibold">✓ Listo</span>
+                    <button id="reset-12" type="button" class="px-3 py-1.5 rounded-full text-xs font-medium text-[#5c665f] hover:text-[#273828] hover:bg-[#f4f5f2] transition">Reiniciar</button>
                 </div>
             </div>
-            <p class="text-sm text-slate-600">
+            <p class="text-sm text-[#5c665f] leading-relaxed">
                 Pulsa <kbd class="keycap os-ctrl">Ctrl</kbd> + <kbd class="keycap">I</kbd> para invertir la máscara de capa.
             </p>
-            <div id="fb-12" class="hidden text-xs font-semibold px-4 py-2.5 rounded-xl border"></div>
-            <div class="dot-board h-40 rounded-2xl border border-dashed border-slate-300 flex items-center justify-center">
-                <div id="ex12-mask" class="w-44 h-24 rounded-2xl bg-slate-900 text-white font-bold flex items-center justify-center border-2 border-slate-400 transition">Máscara: Negra</div>
+            <div id="fb-12" class="hidden text-xs font-medium px-4 py-2.5 rounded-2xl border"></div>
+            <div class="dot-board h-40 rounded-2xl border border-[#273828]/12 flex items-center justify-center">
+                <div id="ex12-mask" class="w-44 h-24 rounded-2xl bg-[#1e2420] text-white font-medium text-sm flex items-center justify-center border border-[#273828]/20 transition">Máscara: Negra</div>
             </div>
         </article>
 
         <!-- 13 Guardar documento -->
-        <article data-id="13" data-app="both" class="exercise-card bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 space-y-4">
+        <article data-id="13" data-app="both" class="exercise-card p-6 space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-3">
-                <div class="flex items-center gap-2.5">
-                    <span class="px-2 py-0.5 rounded-md bg-slate-900 text-white font-display font-bold text-xs">13</span>
-                    <h2 class="font-display font-bold text-lg text-slate-900">Guardar documento</h2>
-                    <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 border border-slate-200">Ambos (PS / AI)</span>
+                <div class="flex items-center gap-3">
+                    <span class="font-mono text-xs font-semibold text-[#5c665f]">13</span>
+                    <h2 class="font-display font-bold text-lg text-[#273828] tracking-tight">Guardar documento</h2>
+                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-[#f4f5f2] text-[#5c665f]">PS / AI</span>
                 </div>
                 <div class="flex items-center gap-2">
-                    <span id="stamp-13" class="hidden stamp-done px-2.5 py-0.5 rounded-lg text-xs font-extrabold tracking-wide">✓ COMPLETADO</span>
-                    <button id="reset-13" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 bg-white border border-slate-200 hover:bg-slate-50">Reiniciar</button>
+                    <span id="stamp-13" class="hidden stamp-done px-2.5 py-0.5 rounded-full text-[11px] font-semibold">✓ Listo</span>
+                    <button id="reset-13" type="button" class="px-3 py-1.5 rounded-full text-xs font-medium text-[#5c665f] hover:text-[#273828] hover:bg-[#f4f5f2] transition">Reiniciar</button>
                 </div>
             </div>
-            <p class="text-sm text-slate-600">
-                Pulsa <kbd class="keycap os-ctrl">Ctrl</kbd> + <kbd class="keycap">S</kbd> para guardar el archivo sin cambios pendientes.
+            <p class="text-sm text-[#5c665f] leading-relaxed">
+                Pulsa <kbd class="keycap os-ctrl">Ctrl</kbd> + <kbd class="keycap">S</kbd> para guardar el archivo.
             </p>
-            <div id="fb-13" class="hidden text-xs font-semibold px-4 py-2.5 rounded-xl border"></div>
-            <div class="dot-board h-36 rounded-2xl border border-dashed border-slate-300 flex items-center justify-center">
-                <div id="ex13-tab" class="px-5 py-3 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 font-semibold text-sm">proyecto.psd* (Sin guardar)</div>
+            <div id="fb-13" class="hidden text-xs font-medium px-4 py-2.5 rounded-2xl border"></div>
+            <div class="dot-board h-36 rounded-2xl border border-[#273828]/12 flex items-center justify-center">
+                <div id="ex13-tab" class="px-5 py-3 rounded-full bg-amber-50 border border-amber-200 text-amber-900 font-medium text-sm">proyecto.psd* (Sin guardar)</div>
             </div>
         </article>
 
-        <!-- 14 Uso de máscara de capa en Photoshop -->
-        <section id="bloque-3" class="brand-banner rounded-2xl px-5 py-4 shadow-sm flex items-center justify-between gap-3 border border-[#273828]">
+        <!-- Bloque 3 -->
+        <section id="bloque-3" class="section-strip px-6 py-4 flex flex-wrap items-center justify-between gap-3">
             <div>
-                <span class="text-[11px] font-bold uppercase tracking-wider text-[#E0FE8B] font-sans">Bloque 3 • Edición no destructiva y Alineación</span>
-                <h2 class="font-display font-bold text-xl text-white tracking-wide">Máscara de capa y Panel Align</h2>
+                <p class="text-xs font-medium text-[#5c665f]">Bloque 3 · Precisión</p>
+                <h2 class="font-display font-bold text-xl text-[#273828] tracking-tight">Máscara de capa y Panel Align</h2>
             </div>
-            <span class="text-xs font-semibold text-[#E0FE8B] hidden sm:inline font-sans">Zipper: Negro oculta • Blanco recupera</span>
+            <span class="text-xs text-[#5c665f] font-mono">Negro oculta · Blanco recupera</span>
         </section>
 
-        <article data-id="14" data-app="ps" class="exercise-card bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 space-y-4">
+        <!-- 14 Uso de máscara de capa en Photoshop -->
+        <article data-id="14" data-app="ps" class="exercise-card p-6 space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-3">
-                <div class="flex items-center gap-2.5">
-                    <span class="px-2 py-0.5 rounded-md bg-slate-900 text-white font-display font-bold text-xs">14</span>
-                    <h2 class="font-display font-bold text-lg text-slate-900">Uso de máscara de capa en Photoshop</h2>
-                    <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#001E36] text-[#31A8FF]">Photoshop</span>
+                <div class="flex items-center gap-3">
+                    <span class="font-mono text-xs font-semibold text-[#5c665f]">14</span>
+                    <h2 class="font-display font-bold text-lg text-[#273828] tracking-tight">Uso de máscara de capa en Photoshop</h2>
+                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-[#001E36] text-[#31A8FF]">Photoshop</span>
                 </div>
                 <div class="flex items-center gap-2">
-                    <span id="stamp-14" class="hidden stamp-done px-2.5 py-0.5 rounded-lg text-xs font-extrabold tracking-wide">✓ COMPLETADO</span>
-                    <button id="reset-14" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 bg-white border border-slate-200 hover:bg-slate-50">Reiniciar</button>
+                    <span id="stamp-14" class="hidden stamp-done px-2.5 py-0.5 rounded-full text-[11px] font-semibold">✓ Listo</span>
+                    <button id="reset-14" type="button" class="px-3 py-1.5 rounded-full text-xs font-medium text-[#5c665f] hover:text-[#273828] hover:bg-[#f4f5f2] transition">Reiniciar</button>
                 </div>
             </div>
-            <p class="text-sm text-slate-600">
-                <strong>Paso 1:</strong> Pulsa <strong>Añadir máscara de capa</strong> (rectángulo con círculo). <strong>Paso 2:</strong> Pinta con el pincel (<kbd class="keycap">B</kbd>): el <strong>Negro</strong> oculta partes de la imagen y el <strong>Blanco</strong> (<kbd class="keycap">X</kbd> intercambia, <kbd class="keycap">D</kbd> por defecto) las recupera.
+            <p class="text-sm text-[#5c665f] leading-relaxed">
+                Añade la máscara y pinta con <kbd class="keycap">B</kbd>: el negro oculta y el blanco (<kbd class="keycap">X</kbd> cambia, <kbd class="keycap">D</kbd> restablece) recupera.
             </p>
-            <div id="fb-14" class="hidden text-xs font-semibold px-4 py-2.5 rounded-xl border"></div>
+            <div id="fb-14" class="hidden text-xs font-medium px-4 py-2.5 rounded-2xl border"></div>
 
-            <!-- Authentic Dark Photoshop Layers Panel Row -->
-            <div class="rounded-xl bg-[#2d2d2d] text-slate-100 px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-3 border border-slate-800">
-                <div class="flex items-center gap-2.5">
-                    <div class="w-10 h-10 rounded bg-gradient-to-tr from-slate-800 via-sky-600 to-amber-400 border border-white/30 shrink-0"></div>
-                    <span id="ex14-chain" class="hidden text-slate-400 text-xs font-bold">⛓</span>
-                    <div id="ex14-mask-slot" class="hidden mask-brackets rounded">
-                        <canvas id="ex14-mask-thumb" width="44" height="40" class="w-[44px] h-[40px] rounded bg-white block"></canvas>
+            <div class="rounded-2xl bg-[#273828] text-white px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-slate-800 via-sky-600 to-amber-400 ring-1 ring-white/25 shrink-0"></div>
+                    <span id="ex14-chain" class="hidden text-[#E0FE8B] text-xs font-bold">⛓</span>
+                    <div id="ex14-mask-slot" class="hidden mask-brackets rounded-lg">
+                        <canvas id="ex14-mask-thumb" width="44" height="40" class="w-[44px] h-[40px] rounded-md bg-white block"></canvas>
                     </div>
                     <div class="text-xs leading-tight">
-                        <div class="font-semibold">Capa 1 — Vehículo</div>
-                        <div id="ex14-mask-status" class="text-[11px] text-slate-400">Sin máscara de capa</div>
+                        <div class="font-medium">Capa 1 · Vehículo</div>
+                        <div id="ex14-mask-status" class="text-[11px] text-white/65">Sin máscara de capa</div>
                     </div>
                 </div>
-                <button id="ex14-add-mask-btn" type="button" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#3c3c3c] hover:bg-[#4a4a4a] border border-white/15 text-xs font-semibold text-white transition">
+                <button id="ex14-add-mask-btn" type="button" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-[#E0FE8B] hover:bg-[#d7f87a] text-xs font-semibold text-[#273828] transition">
                     <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <rect x="3" y="4" width="18" height="16" rx="1.5"/>
+                        <rect x="3" y="4" width="18" height="16" rx="2"/>
                         <circle cx="12" cy="12" r="4" fill="currentColor"/>
                     </svg>
                     Añadir máscara de capa
                 </button>
             </div>
 
-            <!-- Brush Controls -->
-            <div class="flex flex-wrap items-center justify-between gap-3 text-xs bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2">
+            <div class="flex flex-wrap items-center justify-between gap-3 text-xs bg-[#f6f7f5] border border-[#273828]/10 rounded-2xl px-4 py-2.5">
                 <div class="flex flex-wrap items-center gap-2">
-                    <button id="ex14-tool-brush" type="button" class="px-2.5 py-1 rounded-lg font-bold bg-slate-900 text-white">Pincel (B)</button>
-                    <button id="ex14-swatch-black" type="button" class="w-6 h-6 rounded bg-slate-950 border-2 border-sky-500 ring-2 ring-sky-200" title="Negro (Oculta)"></button>
-                    <button id="ex14-swatch-white" type="button" class="w-6 h-6 rounded bg-white border-2 border-slate-300" title="Blanco (Recupera)"></button>
-                    <button id="ex14-swap-btn" type="button" class="px-2 py-1 rounded-lg bg-white border border-slate-200 font-semibold hover:bg-slate-100">Cambiar (X)</button>
-                    <button id="ex14-default-btn" type="button" class="px-2 py-1 rounded-lg bg-white border border-slate-200 font-semibold hover:bg-slate-100">Defecto (D)</button>
-                    <span id="ex14-color-text" class="font-semibold text-slate-600">Color: Negro (oculta)</span>
+                    <button id="ex14-tool-brush" type="button" class="px-3 py-1 rounded-full font-semibold bg-[#273828] text-[#E0FE8B]">Pincel (B)</button>
+                    <button id="ex14-swatch-black" type="button" class="w-6 h-6 rounded-full bg-slate-950 border-2 border-sky-500 ring-2 ring-sky-200" title="Negro (Oculta)"></button>
+                    <button id="ex14-swatch-white" type="button" class="w-6 h-6 rounded-full bg-white border border-slate-300" title="Blanco (Recupera)"></button>
+                    <button id="ex14-swap-btn" type="button" class="px-2.5 py-1 rounded-full bg-white border border-[#273828]/12 font-medium hover:bg-[#f4f5f2]">Cambiar (X)</button>
+                    <button id="ex14-default-btn" type="button" class="px-2.5 py-1 rounded-full bg-white border border-[#273828]/12 font-medium hover:bg-[#f4f5f2]">Defecto (D)</button>
+                    <span id="ex14-color-text" class="font-medium text-[#5c665f]">Negro (oculta)</span>
                 </div>
-                <label class="flex items-center gap-2 text-slate-600 font-medium">
+                <label class="flex items-center gap-2 text-[#5c665f] font-medium">
                     Tamaño
-                    <input id="ex14-size" type="range" min="14" max="56" value="30" class="w-24 accent-slate-900">
+                    <input id="ex14-size" type="range" min="14" max="56" value="30" class="w-24 accent-[#273828]">
                 </label>
             </div>
 
-            <!-- Interactive Mask Canvas -->
-            <div class="checker-bg rounded-2xl border border-slate-300 overflow-hidden">
+            <div class="checker-bg rounded-2xl border border-[#273828]/12 overflow-hidden">
                 <canvas id="ex14-canvas" width="760" height="230" class="w-full h-[230px] block cursor-crosshair touch-none"></canvas>
             </div>
         </article>
 
         <!-- 15 Alinear elementos (Panel Align) -->
-        <article data-id="15" data-app="both" class="exercise-card bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 space-y-4">
+        <article data-id="15" data-app="both" class="exercise-card p-6 space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-3">
-                <div class="flex items-center gap-2.5">
-                    <span class="px-2 py-0.5 rounded-md bg-slate-900 text-white font-display font-bold text-xs">15</span>
-                    <h2 class="font-display font-bold text-lg text-slate-900">Alinear elementos (Panel Align)</h2>
-                    <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 border border-slate-200">Ambos (PS / AI)</span>
+                <div class="flex items-center gap-3">
+                    <span class="font-mono text-xs font-semibold text-[#5c665f]">15</span>
+                    <h2 class="font-display font-bold text-lg text-[#273828] tracking-tight">Alinear elementos (Panel Align)</h2>
+                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-[#f4f5f2] text-[#5c665f]">PS / AI</span>
                 </div>
                 <div class="flex items-center gap-2">
-                    <span id="stamp-15" class="hidden stamp-done px-2.5 py-0.5 rounded-lg text-xs font-extrabold tracking-wide">✓ COMPLETADO</span>
-                    <button id="reset-15" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 bg-white border border-slate-200 hover:bg-slate-50">Reiniciar</button>
+                    <span id="stamp-15" class="hidden stamp-done px-2.5 py-0.5 rounded-full text-[11px] font-semibold">✓ Listo</span>
+                    <button id="reset-15" type="button" class="px-3 py-1.5 rounded-full text-xs font-medium text-[#5c665f] hover:text-[#273828] hover:bg-[#f4f5f2] transition">Reiniciar</button>
                 </div>
             </div>
-            <div class="flex items-center gap-2.5 bg-[#f4fed4]/70 border border-[#273828]/15 rounded-xl px-3.5 py-2 text-xs text-[#273828]">
-                <span class="w-6 h-6 rounded-full bg-[#273828] text-[#E0FE8B] font-extrabold flex items-center justify-center text-[11px] shrink-0">Z</span>
-                <span><strong>Zipper te guía:</strong> Selecciona manualmente los 3 objetos (con <kbd class="keycap">Shift</kbd> + clic o arrastrando un cuadro de selección) y prueba los 6 botones del panel Align para ver cómo se alinean.</span>
-            </div>
-            <div id="fb-15" class="hidden text-xs font-semibold px-4 py-2.5 rounded-xl border"></div>
+            <p class="text-sm text-[#5c665f] leading-relaxed">
+                Selecciona 2 o más piezas (con <kbd class="keycap">Shift</kbd> + clic o marco) y prueba los 6 botones de alineación.
+            </p>
+            <div id="fb-15" class="hidden text-xs font-medium px-4 py-2.5 rounded-2xl border"></div>
 
-            <!-- Adobe-style Dark Gray Align Toolbar -->
-            <div class="rounded-xl bg-[#424242] text-slate-100 px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-3 border border-slate-700 shadow-sm">
+            <div class="rounded-2xl bg-[#273828] text-white px-4 py-3 flex flex-wrap items-center justify-between gap-3">
                 <div class="flex items-center gap-3">
-                    <span class="text-xs font-bold tracking-wide text-slate-200">Align</span>
+                    <span class="text-xs font-medium text-white/80">Align</span>
                     <div class="flex flex-wrap items-center gap-1.5">
-                        <button type="button" data-align="left" title="Alinear a la izquierda" class="ex15-align-btn relative p-1.5 rounded-lg bg-[#525252] hover:bg-[#666666] border border-white/10 text-slate-100 transition">
+                        <button type="button" data-align="left" title="Alinear a la izquierda" class="ex15-align-btn relative p-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white transition">
                             <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="2" height="18" rx="0.5"/><rect x="7" y="5" width="9" height="5" rx="1"/><rect x="7" y="13" width="13" height="5" rx="1"/></svg>
-                            <span class="ex15-check hidden absolute -top-1 -right-1 w-3.5 h-3.5 rounded-full bg-emerald-500 text-white text-[9px] font-bold flex items-center justify-center shadow">✓</span>
+                            <span class="ex15-check hidden absolute -top-1 -right-1 w-3.5 h-3.5 rounded-full bg-[#E0FE8B] text-[#273828] text-[9px] font-bold flex items-center justify-center">✓</span>
                         </button>
-                        <button type="button" data-align="hcenter" title="Centrar horizontalmente" class="ex15-align-btn relative p-1.5 rounded-lg bg-[#525252] hover:bg-[#666666] border border-white/10 text-slate-100 transition">
+                        <button type="button" data-align="hcenter" title="Centrar horizontalmente" class="ex15-align-btn relative p-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white transition">
                             <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><rect x="11" y="2" width="2" height="20" rx="0.5"/><rect x="7" y="5" width="10" height="5" rx="1"/><rect x="5" y="13" width="14" height="5" rx="1"/></svg>
-                            <span class="ex15-check hidden absolute -top-1 -right-1 w-3.5 h-3.5 rounded-full bg-emerald-500 text-white text-[9px] font-bold flex items-center justify-center shadow">✓</span>
+                            <span class="ex15-check hidden absolute -top-1 -right-1 w-3.5 h-3.5 rounded-full bg-[#E0FE8B] text-[#273828] text-[9px] font-bold flex items-center justify-center">✓</span>
                         </button>
-                        <button type="button" data-align="right" title="Alinear a la derecha" class="ex15-align-btn relative p-1.5 rounded-lg bg-[#525252] hover:bg-[#666666] border border-white/10 text-slate-100 transition">
+                        <button type="button" data-align="right" title="Alinear a la derecha" class="ex15-align-btn relative p-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white transition">
                             <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><rect x="19" y="3" width="2" height="18" rx="0.5"/><rect x="8" y="5" width="9" height="5" rx="1"/><rect x="4" y="13" width="13" height="5" rx="1"/></svg>
-                            <span class="ex15-check hidden absolute -top-1 -right-1 w-3.5 h-3.5 rounded-full bg-emerald-500 text-white text-[9px] font-bold flex items-center justify-center shadow">✓</span>
+                            <span class="ex15-check hidden absolute -top-1 -right-1 w-3.5 h-3.5 rounded-full bg-[#E0FE8B] text-[#273828] text-[9px] font-bold flex items-center justify-center">✓</span>
                         </button>
                         <span class="w-px h-5 bg-white/15 mx-1"></span>
-                        <button type="button" data-align="top" title="Alinear arriba" class="ex15-align-btn relative p-1.5 rounded-lg bg-[#525252] hover:bg-[#666666] border border-white/10 text-slate-100 transition">
+                        <button type="button" data-align="top" title="Alinear arriba" class="ex15-align-btn relative p-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white transition">
                             <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="18" height="2" rx="0.5"/><rect x="5" y="7" width="5" height="13" rx="1"/><rect x="13" y="7" width="5" height="9" rx="1"/></svg>
-                            <span class="ex15-check hidden absolute -top-1 -right-1 w-3.5 h-3.5 rounded-full bg-emerald-500 text-white text-[9px] font-bold flex items-center justify-center shadow">✓</span>
+                            <span class="ex15-check hidden absolute -top-1 -right-1 w-3.5 h-3.5 rounded-full bg-[#E0FE8B] text-[#273828] text-[9px] font-bold flex items-center justify-center">✓</span>
                         </button>
-                        <button type="button" data-align="vcenter" title="Centrar verticalmente" class="ex15-align-btn relative p-1.5 rounded-lg bg-[#525252] hover:bg-[#666666] border border-white/10 text-slate-100 transition">
+                        <button type="button" data-align="vcenter" title="Centrar verticalmente" class="ex15-align-btn relative p-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white transition">
                             <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><rect x="2" y="11" width="20" height="2" rx="0.5"/><rect x="5" y="5" width="5" height="14" rx="1"/><rect x="13" y="7" width="5" height="10" rx="1"/></svg>
-                            <span class="ex15-check hidden absolute -top-1 -right-1 w-3.5 h-3.5 rounded-full bg-emerald-500 text-white text-[9px] font-bold flex items-center justify-center shadow">✓</span>
+                            <span class="ex15-check hidden absolute -top-1 -right-1 w-3.5 h-3.5 rounded-full bg-[#E0FE8B] text-[#273828] text-[9px] font-bold flex items-center justify-center">✓</span>
                         </button>
-                        <button type="button" data-align="bottom" title="Alinear abajo" class="ex15-align-btn relative p-1.5 rounded-lg bg-[#525252] hover:bg-[#666666] border border-white/10 text-slate-100 transition">
+                        <button type="button" data-align="bottom" title="Alinear abajo" class="ex15-align-btn relative p-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white transition">
                             <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="19" width="18" height="2" rx="0.5"/><rect x="5" y="4" width="5" height="13" rx="1"/><rect x="13" y="8" width="5" height="9" rx="1"/></svg>
-                            <span class="ex15-check hidden absolute -top-1 -right-1 w-3.5 h-3.5 rounded-full bg-emerald-500 text-white text-[9px] font-bold flex items-center justify-center shadow">✓</span>
+                            <span class="ex15-check hidden absolute -top-1 -right-1 w-3.5 h-3.5 rounded-full bg-[#E0FE8B] text-[#273828] text-[9px] font-bold flex items-center justify-center">✓</span>
                         </button>
                     </div>
                 </div>
-                <span id="ex15-progress-badge" class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-white/10 text-slate-200 border border-white/10">Probados: 0 / 6</span>
+                <span id="ex15-progress-badge" class="text-xs font-mono px-3 py-1 rounded-full bg-white/10 text-[#E0FE8B]">0 / 6</span>
             </div>
 
-            <!-- Interactive Align Stage -->
-            <div id="ex15-stage" class="dot-board relative h-64 rounded-2xl border border-dashed border-slate-300 overflow-hidden no-select">
+            <div id="ex15-stage" class="dot-board relative h-64 rounded-2xl border border-[#273828]/12 overflow-hidden no-select">
                 <div id="ex15-marquee" class="hidden absolute border border-sky-500 bg-sky-500/15 pointer-events-none z-40"></div>
-
-                <div id="ex15-s1" data-s15="s1" class="ex15-shape w-16 h-32 rounded-xl bg-sky-600 text-white font-bold text-xs flex items-center justify-center shadow-md cursor-grab active:cursor-grabbing absolute transition-[left,top] duration-300 ease-out" style="left: 56px; top: 32px; z-index: 2;">A</div>
-                <div id="ex15-s2" data-s15="s2" class="ex15-shape w-24 h-20 rounded-xl bg-orange-500 text-white font-bold text-xs flex items-center justify-center shadow-md cursor-grab active:cursor-grabbing absolute transition-[left,top] duration-300 ease-out" style="left: 240px; top: 120px; z-index: 2;">B</div>
-                <div id="ex15-s3" data-s15="s3" class="ex15-shape w-36 h-12 rounded-xl bg-teal-600 text-white font-bold text-xs flex items-center justify-center shadow-md cursor-grab active:cursor-grabbing absolute transition-[left,top] duration-300 ease-out" style="left: 420px; top: 52px; z-index: 2;">C</div>
-
-                <span class="absolute bottom-2.5 left-3.5 text-[11px] text-slate-400 pointer-events-none">Arrastra los objetos • Clic / Shift + Clic o arrastra un cuadro para seleccionar 2 o más</span>
+                <div id="ex15-s1" data-s15="s1" class="ex15-shape w-16 h-32 rounded-2xl bg-sky-600 text-white font-semibold text-xs flex items-center justify-center shadow-sm cursor-grab active:cursor-grabbing absolute transition-[left,top] duration-300 ease-out" style="left: 56px; top: 32px; z-index: 2;">A</div>
+                <div id="ex15-s2" data-s15="s2" class="ex15-shape w-24 h-20 rounded-2xl bg-orange-500 text-white font-semibold text-xs flex items-center justify-center shadow-sm cursor-grab active:cursor-grabbing absolute transition-[left,top] duration-300 ease-out" style="left: 240px; top: 120px; z-index: 2;">B</div>
+                <div id="ex15-s3" data-s15="s3" class="ex15-shape w-36 h-12 rounded-2xl bg-teal-600 text-white font-semibold text-xs flex items-center justify-center shadow-sm cursor-grab active:cursor-grabbing absolute transition-[left,top] duration-300 ease-out" style="left: 420px; top: 52px; z-index: 2;">C</div>
+                <span class="absolute bottom-3 left-4 text-[11px] text-[#5c665f]/80 pointer-events-none">Arrastra · Clic / Shift + Clic o marco para seleccionar</span>
             </div>
         </article>
     </main>
 
     <!-- Floating Live Keyboard Bar -->
-    <div class="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 bg-[#273828]/95 backdrop-blur border border-[#273828] shadow-xl rounded-full px-4 py-2 flex items-center gap-2 text-xs font-sans">
-        <span class="text-[11px] font-bold uppercase tracking-wider text-[#E0FE8B]/80 mr-1">TECLAS EN VIVO:</span>
-        <span id="live-alt" class="px-2.5 py-1 rounded-full border border-white/20 bg-white/10 font-bold text-white os-alt">Alt</span>
-        <span id="live-shift" class="px-2.5 py-1 rounded-full border border-white/20 bg-white/10 font-bold text-white">Shift</span>
-        <span id="live-ctrl" class="px-2.5 py-1 rounded-full border border-white/20 bg-white/10 font-bold text-white os-ctrl">Ctrl</span>
-        <span id="live-space" class="px-2.5 py-1 rounded-full border border-white/20 bg-white/10 font-bold text-white">Espacio</span>
+    <div class="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 bg-[#273828]/92 backdrop-blur-xl border border-white/10 shadow-xl rounded-full px-4 py-2 flex items-center gap-2 text-xs font-mono">
+        <span class="text-[11px] text-white/60 mr-1 hidden sm:inline">Teclas:</span>
+        <span id="live-alt" class="px-2.5 py-1 rounded-full border border-white/15 bg-white/5 text-white os-alt">Alt</span>
+        <span id="live-shift" class="px-2.5 py-1 rounded-full border border-white/15 bg-white/5 text-white">Shift</span>
+        <span id="live-ctrl" class="px-2.5 py-1 rounded-full border border-white/15 bg-white/5 text-white os-ctrl">Ctrl</span>
+        <span id="live-space" class="px-2.5 py-1 rounded-full border border-white/15 bg-white/5 text-white">Espacio</span>
     </div>
 
     <!-- Shared Right-Click Context Menu -->
@@ -828,11 +763,9 @@
         /* =========================================================
            CONFIGURACIÓN DE ACCESO — BODEGA.STUDIO + GOOGLE SHEET
         ========================================================= */
-        const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw-E0I6ld0Ns6ro5MBPXu3DFsgtVceJP5tO2IoxmClQe7X4_FMk1B_x1Lg2vLtzgN1I/exec";
+        const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx8wtvnx5D140b7FFuW18kwjJZp9ZA7VmDEIFpvEYa1_JofBxP_ysqXe5_gO48zCgSo/exec";
 
         document.addEventListener('DOMContentLoaded', () => {
-            /* ---------- Access Gate Logic ---------- */
-       /* ---------- Access Gate Logic ---------- */
             const accessGate = document.getElementById('access-gate');
             const accessForm = document.getElementById('access-form');
             const accessInput = document.getElementById('access-input');
@@ -842,10 +775,13 @@
             const zipperWelcomeMsg = document.getElementById('zipper-welcome-msg');
 
             function unlockWorkbook(studentName) {
-                accessGate.classList.add('hidden');
+                if (accessGate) {
+                    accessGate.classList.add('hidden');
+                    accessGate.style.display = 'none';
+                }
                 if (studentName) {
-                    accessStudentBadge.textContent = `Alumno: ${studentName}`;
-                    zipperWelcomeMsg.textContent = `¡Bienvenido, ${studentName}! Usa tu teclado y ratón directamente sobre cada hoja blanca para completar los 15 retos.`;
+                    accessStudentBadge.textContent = studentName;
+                    zipperWelcomeMsg.textContent = `Hola, ${studentName}. Usa tu teclado y ratón directamente sobre cada lienzo para completar los 15 retos.`;
                 }
             }
 
@@ -878,7 +814,7 @@
                         unlockWorkbook(nombreConfirmado);
                         return;
                     }
-                    accessError.textContent = 'Clave incorrecta o inactiva. Verifica el código que te asignaron.';
+                    accessError.textContent = 'Clave incorrecta o inactiva. Revisa el código asignado.';
                     accessError.classList.remove('hidden');
                 } catch (err) {
                     accessError.textContent = 'No se pudo verificar el acceso. Revisa tu conexión.';
@@ -888,6 +824,7 @@
                     accessSubmit.textContent = 'Entrar al cuaderno';
                 }
             });
+
             const TOTAL = 15;
             const completed = new Set();
             const keys = { alt: false, shift: false, ctrl: false, space: false };
@@ -902,24 +839,24 @@
                 el.textContent = msg;
                 el.classList.remove('hidden');
                 if (type === 'ok') {
-                    el.className = 'text-xs font-semibold px-4 py-2.5 rounded-xl border bg-emerald-50 border-emerald-200 text-emerald-800';
+                    el.className = 'text-xs font-medium px-4 py-2.5 rounded-2xl border bg-emerald-50/90 border-emerald-200 text-emerald-800';
                 } else if (type === 'warn') {
-                    el.className = 'text-xs font-semibold px-4 py-2.5 rounded-xl border bg-amber-50 border-amber-200 text-amber-800';
+                    el.className = 'text-xs font-medium px-4 py-2.5 rounded-2xl border bg-amber-50/90 border-amber-200 text-amber-800';
                 } else {
-                    el.className = 'text-xs font-semibold px-4 py-2.5 rounded-xl border bg-sky-50 border-sky-200 text-sky-800';
+                    el.className = 'text-xs font-medium px-4 py-2.5 rounded-2xl border bg-sky-50/90 border-sky-200 text-sky-800';
                 }
             }
 
             function updateProgress() {
                 const count = completed.size;
-                document.getElementById('progress-text').textContent = `${count} / ${TOTAL} completados`;
+                document.getElementById('progress-text').textContent = `${count} / ${TOTAL}`;
                 document.getElementById('progress-bar').style.width = `${(count / TOTAL) * 100}%`;
             }
 
             function complete(id, msg) {
                 completed.add(id);
                 document.getElementById(`stamp-${id}`)?.classList.remove('hidden');
-                showFeedback(id, 'ok', `🎉 ¡Excelente! ${msg}`);
+                showFeedback(id, 'ok', `Listo: ${msg}`);
                 updateProgress();
             }
 
@@ -934,11 +871,11 @@
                 const winBtn = document.getElementById('os-win');
                 const macBtn = document.getElementById('os-mac');
                 if (mode === 'win') {
-                    winBtn.className = 'px-2.5 py-1 rounded-lg text-xs font-bold bg-[#273828] text-[#E0FE8B] shadow-sm transition font-sans';
-                    macBtn.className = 'px-2.5 py-1 rounded-lg text-xs font-semibold text-[#273828]/70 hover:text-[#273828] transition font-sans';
+                    winBtn.className = 'px-3 py-1 rounded-full text-xs font-semibold bg-[#273828] text-[#E0FE8B] transition';
+                    macBtn.className = 'px-3 py-1 rounded-full text-xs font-medium text-[#5c665f] hover:text-[#273828] transition';
                 } else {
-                    macBtn.className = 'px-2.5 py-1 rounded-lg text-xs font-bold bg-[#273828] text-[#E0FE8B] shadow-sm transition font-sans';
-                    winBtn.className = 'px-2.5 py-1 rounded-lg text-xs font-semibold text-[#273828]/70 hover:text-[#273828] transition font-sans';
+                    macBtn.className = 'px-3 py-1 rounded-full text-xs font-semibold bg-[#273828] text-[#E0FE8B] transition';
+                    winBtn.className = 'px-3 py-1 rounded-full text-xs font-medium text-[#5c665f] hover:text-[#273828] transition';
                 }
                 document.querySelectorAll('.os-alt').forEach(el => el.textContent = mode === 'mac' ? 'Option' : 'Alt');
                 document.querySelectorAll('.os-ctrl').forEach(el => el.textContent = mode === 'mac' ? 'Cmd' : 'Ctrl');
@@ -952,8 +889,8 @@
                     document.querySelectorAll('.filter-btn').forEach(b => {
                         const active = b === btn;
                         b.className = active
-                            ? 'filter-btn px-3 py-1 rounded-full text-xs font-bold bg-[#273828] text-[#E0FE8B] border border-[#273828] shrink-0 transition'
-                            : 'filter-btn px-3 py-1 rounded-full text-xs font-semibold bg-white text-[#273828] border border-[#273828]/20 hover:border-[#273828]/40 shrink-0 transition';
+                            ? 'filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#273828] text-[#E0FE8B] shrink-0 transition'
+                            : 'filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-transparent text-[#5c665f] hover:bg-[#273828]/5 hover:text-[#273828] shrink-0 transition';
                     });
                     document.querySelectorAll('.exercise-card').forEach(card => {
                         card.classList.toggle('hidden', filter !== 'all' && card.dataset.app !== filter);
@@ -966,8 +903,8 @@
                     const el = document.getElementById(id);
                     if (!el) return;
                     el.className = active
-                        ? 'px-2.5 py-1 rounded-full border border-[#E0FE8B] bg-[#E0FE8B] font-bold text-[#273828] transition'
-                        : 'px-2.5 py-1 rounded-full border border-white/20 bg-white/10 font-bold text-white transition';
+                        ? 'px-2.5 py-1 rounded-full border border-[#E0FE8B] bg-[#E0FE8B] font-semibold text-[#273828] transition'
+                        : 'px-2.5 py-1 rounded-full border border-white/15 bg-white/5 text-white transition';
                 };
                 paint('live-alt', keys.alt);
                 paint('live-shift', keys.shift);
@@ -1009,21 +946,21 @@
                     const idx = Number(btn.dataset.shape);
                     if (!e.shiftKey && !keys.shift) {
                         ex2Selected.clear();
-                        showFeedback(2, 'warn', 'Mantén pulsada Shift mientras haces clic en las 3 figuras.');
+                        showFeedback(2, 'warn', 'Mantén Shift mientras haces clic en las 3 figuras.');
                     }
                     ex2Selected.add(idx);
                     document.querySelectorAll('.ex2-shape').forEach(b => {
                         const active = ex2Selected.has(Number(b.dataset.shape));
-                        b.classList.toggle('border-slate-900', active);
+                        b.classList.toggle('border-[#273828]', active);
                         b.classList.toggle('scale-105', active);
                         b.classList.toggle('border-transparent', !active);
                     });
-                    if (ex2Selected.size === 3) complete(2, 'Seleccionaste las 3 figuras simultáneamente con Shift + Clic.');
+                    if (ex2Selected.size === 3) complete(2, 'Seleccionaste las 3 figuras con Shift + Clic.');
                 });
             });
             document.getElementById('reset-2').addEventListener('click', () => {
                 ex2Selected.clear();
-                document.querySelectorAll('.ex2-shape').forEach(b => { b.classList.remove('border-slate-900', 'scale-105'); b.classList.add('border-transparent'); });
+                document.querySelectorAll('.ex2-shape').forEach(b => { b.classList.remove('border-[#273828]', 'scale-105'); b.classList.add('border-transparent'); });
                 uncomplete(2);
             });
 
@@ -1032,7 +969,7 @@
             const ex3Box = document.getElementById('ex3-box');
             document.getElementById('ex3-delete').addEventListener('click', () => {
                 ex3Deleted = true; ex3Box.classList.add('opacity-20', 'scale-90');
-                showFeedback(3, 'info', 'Elemento borrado. Ahora pulsa Ctrl/Cmd + Z para deshacer.');
+                showFeedback(3, 'info', 'Elemento borrado. Pulsa Ctrl/Cmd + Z para recuperarlo.');
             });
             document.getElementById('reset-3').addEventListener('click', () => {
                 ex3Deleted = false; ex3Box.classList.remove('opacity-20', 'scale-90'); uncomplete(3);
@@ -1072,7 +1009,7 @@
                 const other = item === 'art' ? 'shape' : 'art';
                 ex4Z[item] = dir === 'front' ? 2 : 1; ex4Z[other] = dir === 'front' ? 1 : 2;
                 ex4Art.style.zIndex = String(ex4Z.art); ex4Shape.style.zIndex = String(ex4Z.shape);
-                showFeedback(4, ex4Z.shape > ex4Z.art ? 'info' : 'warn', ex4Z.shape > ex4Z.art ? 'Bien: el círculo está delante. Ahora selecciona ambos y crea la máscara.' : 'La forma debe estar delante de la imagen para recortarla.');
+                showFeedback(4, ex4Z.shape > ex4Z.art ? 'info' : 'warn', ex4Z.shape > ex4Z.art ? 'Círculo delante. Selecciona ambos y crea la máscara.' : 'La forma debe ir delante de la imagen.');
             }
             function ex4ApplyMask() {
                 hideMenu();
@@ -1082,11 +1019,11 @@
                 const stageRect = ex4Stage.getBoundingClientRect();
                 ex4Art.classList.add('hidden');
                 ex4Shape.style.zIndex = '2';
-                ex4Shape.className = 'w-40 h-40 rounded-full overflow-hidden bg-gradient-to-tr from-indigo-600 via-sky-500 to-amber-300 flex items-center justify-center text-white font-bold shadow-lg border-4 border-white absolute';
+                ex4Shape.className = 'w-40 h-40 rounded-full overflow-hidden bg-gradient-to-tr from-indigo-600 via-sky-500 to-amber-300 flex items-center justify-center text-white font-semibold shadow-lg border-4 border-white absolute';
                 ex4Shape.style.left = `${Math.round((stageRect.width - 160) / 2)}px`;
                 ex4Shape.style.top = `${Math.round((stageRect.height - 160) / 2)}px`;
                 ex4Shape.textContent = 'Recortado';
-                ex4UpdateUI(); complete(4, 'Creaste la máscara de recorte manualmente en Illustrator.');
+                ex4UpdateUI(); complete(4, 'Máscara de recorte creada.');
             }
             function bindEx4Item(el, item) {
                 el.addEventListener('pointerdown', (e) => {
@@ -1115,9 +1052,9 @@
             ex4Stage.addEventListener('contextmenu', (e) => { e.preventDefault(); if (!ex4Masked) ex4OpenMenu(e.clientX, e.clientY, null); });
             document.getElementById('reset-4').addEventListener('click', () => {
                 ex4Z = { art: 2, shape: 1 }; ex4Selected.clear(); ex4Masked = false; ex4Drag = null; ex4Marquee = null;
-                ex4Art.className = 'w-40 h-40 rounded-2xl bg-gradient-to-tr from-indigo-600 via-sky-500 to-amber-300 flex items-end p-3 text-white font-bold text-xs shadow-md cursor-grab active:cursor-grabbing absolute';
+                ex4Art.className = 'w-40 h-40 rounded-2xl bg-gradient-to-tr from-indigo-600 via-sky-500 to-amber-300 flex items-end p-3 text-white font-semibold text-xs shadow-md cursor-grab active:cursor-grabbing absolute';
                 ex4Art.style.left = '220px'; ex4Art.style.top = '38px'; ex4Art.style.zIndex = '2'; ex4Art.textContent = 'Imagen base';
-                ex4Shape.className = 'w-32 h-32 rounded-full border-4 border-amber-400 bg-amber-300/70 flex items-center justify-center text-slate-900 font-bold text-xs shadow cursor-grab active:cursor-grabbing absolute';
+                ex4Shape.className = 'w-32 h-32 rounded-full border-4 border-amber-400 bg-amber-300/75 flex items-center justify-center text-slate-900 font-semibold text-xs shadow cursor-grab active:cursor-grabbing absolute';
                 ex4Shape.style.left = '110px'; ex4Shape.style.top = '54px'; ex4Shape.style.zIndex = '1'; ex4Shape.textContent = 'Forma';
                 ex4MarqueeEl.classList.add('hidden'); ex4UpdateUI(); uncomplete(4);
             });
@@ -1126,7 +1063,7 @@
             let ex5OrderList = ['amber', 'sky', 'purple'];
             function ex5SyncZ() {
                 ex5OrderList.forEach((name, idx) => { document.getElementById(`ex5-${name}`).style.zIndex = String(idx + 1); });
-                if (ex5OrderList[0] === 'purple') complete(5, 'Enviaste la pieza Morada al fondo correctamente.');
+                if (ex5OrderList[0] === 'purple') complete(5, 'Pieza Morada enviada al fondo.');
             }
             document.querySelectorAll('.ex5-card').forEach(card => {
                 card.addEventListener('contextmenu', (e) => {
@@ -1153,7 +1090,7 @@
             const ex6World = document.getElementById('ex6-world');
             let ex6Drag = null, ex6Offset = 0;
             ex6Viewport.addEventListener('pointerdown', (e) => {
-                if (!keys.space) { showFeedback(6, 'warn', 'Mantén pulsada la barra espaciadora para activar la mano.'); return; }
+                if (!keys.space) { showFeedback(6, 'warn', 'Mantén Espacio para activar la mano.'); return; }
                 ex6Viewport.classList.add('cursor-grabbing'); ex6Drag = { startX: e.clientX, orig: ex6Offset };
             });
             document.getElementById('reset-6').addEventListener('click', () => { ex6Offset = 0; ex6World.style.transform = 'translateX(0px)'; uncomplete(6); });
@@ -1164,13 +1101,13 @@
             const ex7Pct = document.getElementById('ex7-pct');
             let ex7Scale = 1;
             ex7Box.addEventListener('wheel', (e) => {
-                if (!keys.alt) { showFeedback(7, 'warn', 'Mantén Alt / Option mientras giras la rueda del ratón.'); return; }
+                if (!keys.alt) { showFeedback(7, 'warn', 'Mantén Alt / Option mientras giras la rueda.'); return; }
                 e.preventDefault();
                 ex7Scale = Math.min(2.0, Math.max(0.6, ex7Scale + (e.deltaY < 0 ? 0.12 : -0.12)));
                 ex7Target.style.transform = `scale(${ex7Scale})`;
                 const pct = Math.round(ex7Scale * 100);
                 ex7Pct.textContent = `${pct}%`;
-                if (pct >= 150) complete(7, `Alcanzaste ${pct}% de zoom con Alt/Option + Rueda.`);
+                if (pct >= 150) complete(7, `Zoom al ${pct}%.`);
             }, { passive: false });
             document.getElementById('reset-7').addEventListener('click', () => { ex7Scale = 1; ex7Target.style.transform = 'scale(1)'; ex7Pct.textContent = '100%'; uncomplete(7); });
 
@@ -1187,7 +1124,7 @@
             /* 09 */
             const ex9El = document.getElementById('ex9-marquee');
             document.getElementById('reset-9').addEventListener('click', () => {
-                ex9El.className = 'marching-ants px-8 py-5 rounded-xl bg-sky-50 text-sky-900 font-semibold text-sm'; ex9El.textContent = 'Selección activa'; uncomplete(9);
+                ex9El.className = 'marching-ants px-8 py-5 rounded-2xl bg-sky-50/70 text-sky-950 font-medium text-sm'; ex9El.textContent = 'Selección activa'; uncomplete(9);
             });
 
             /* 10 */
@@ -1205,7 +1142,7 @@
                 ex11Group.classList.toggle('border-sky-500', state); ex11Group.classList.toggle('bg-sky-50/70', state); ex11Group.classList.toggle('border-transparent', !state);
             }
             ex11Group.addEventListener('pointerdown', (e) => {
-                if (!ex11Grouped) { showFeedback(11, 'warn', 'Primero pulsa Ctrl/Cmd + G para agrupar las piezas.'); return; }
+                if (!ex11Grouped) { showFeedback(11, 'warn', 'Agrupa primero con Ctrl/Cmd + G.'); return; }
                 ex11Drag = { startX: e.clientX, startY: e.clientY, origLeft: parseFloat(ex11Group.style.left) || 48, origTop: parseFloat(ex11Group.style.top) || 44, stage: ex11Stage.getBoundingClientRect() };
             });
             document.getElementById('reset-11').addEventListener('click', () => { setEx11Grouped(false); ex11Group.style.left = '48px'; ex11Group.style.top = '44px'; uncomplete(11); });
@@ -1215,14 +1152,14 @@
             const ex12Mask = document.getElementById('ex12-mask');
             document.getElementById('reset-12').addEventListener('click', () => {
                 ex12Inverted = false;
-                ex12Mask.className = 'w-44 h-24 rounded-2xl bg-slate-900 text-white font-bold flex items-center justify-center border-2 border-slate-400 transition';
+                ex12Mask.className = 'w-44 h-24 rounded-2xl bg-[#1e2420] text-white font-medium text-sm flex items-center justify-center border border-[#273828]/20 transition';
                 ex12Mask.textContent = 'Máscara: Negra'; uncomplete(12);
             });
 
             /* 13 */
             const ex13Tab = document.getElementById('ex13-tab');
             document.getElementById('reset-13').addEventListener('click', () => {
-                ex13Tab.className = 'px-5 py-3 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 font-semibold text-sm';
+                ex13Tab.className = 'px-5 py-3 rounded-full bg-amber-50 border border-amber-200 text-amber-900 font-medium text-sm';
                 ex13Tab.textContent = 'proyecto.psd* (Sin guardar)'; uncomplete(13);
             });
 
@@ -1250,8 +1187,8 @@
                 c.fillStyle = '#38bdf8';
                 c.beginPath(); c.moveTo(310, 124); c.lineTo(370, 116); c.lineTo(410, 132); c.lineTo(315, 132); c.closePath(); c.fill();
                 [275, 485].forEach(cx => { c.fillStyle = '#0f172a'; c.beginPath(); c.arc(cx, 165, 24, 0, Math.PI * 2); c.fill(); c.strokeStyle = '#94a3b8'; c.lineWidth = 3; c.stroke(); });
-                c.fillStyle = 'rgba(255,255,255,0.9)'; c.font = 'bold 16px Inter, sans-serif';
-                c.fillText('Pinta aquí con el Pincel (Negro oculta / Blanco recupera)', 26, 36);
+                c.fillStyle = 'rgba(255,255,255,0.9)'; c.font = '600 15px Inter, sans-serif';
+                c.fillText('Pinta con el pincel: negro oculta, blanco recupera', 26, 36);
             }
             function ex14Render() {
                 const w = ex14Canvas.width, h = ex14Canvas.height;
@@ -1270,21 +1207,21 @@
                 ex14Color = color;
                 const b = document.getElementById('ex14-swatch-black'), w = document.getElementById('ex14-swatch-white');
                 if (color === 'black') {
-                    b.className = 'w-6 h-6 rounded bg-slate-950 border-2 border-sky-500 ring-2 ring-sky-200';
-                    w.className = 'w-6 h-6 rounded bg-white border-2 border-slate-300';
-                    document.getElementById('ex14-color-text').textContent = 'Color: Negro (oculta)';
+                    b.className = 'w-6 h-6 rounded-full bg-slate-950 border-2 border-sky-500 ring-2 ring-sky-200';
+                    w.className = 'w-6 h-6 rounded-full bg-white border border-slate-300';
+                    document.getElementById('ex14-color-text').textContent = 'Negro (oculta)';
                 } else {
-                    w.className = 'w-6 h-6 rounded bg-white border-2 border-sky-500 ring-2 ring-sky-200';
-                    b.className = 'w-6 h-6 rounded bg-slate-950 border-2 border-slate-300';
-                    document.getElementById('ex14-color-text').textContent = 'Color: Blanco (recupera)';
+                    w.className = 'w-6 h-6 rounded-full bg-white border-2 border-sky-500 ring-2 ring-sky-200';
+                    b.className = 'w-6 h-6 rounded-full bg-slate-950 border border-slate-300';
+                    document.getElementById('ex14-color-text').textContent = 'Blanco (recupera)';
                 }
             }
             document.getElementById('ex14-add-mask-btn').addEventListener('click', () => {
                 ex14HasMask = true;
                 document.getElementById('ex14-chain').classList.remove('hidden');
                 document.getElementById('ex14-mask-slot').classList.remove('hidden');
-                document.getElementById('ex14-mask-status').textContent = 'Máscara activa [ ]';
-                showFeedback(14, 'info', 'Máscara añadida. Pinta con Negro para ocultar y luego con Blanco (X) para recuperar.');
+                document.getElementById('ex14-mask-status').textContent = 'Máscara activa';
+                showFeedback(14, 'info', 'Máscara lista. Pinta con negro para ocultar y con blanco (X) para recuperar.');
                 ex14Render();
             });
             document.getElementById('ex14-tool-brush').addEventListener('click', () => { ex14BrushActive = true; });
@@ -1293,7 +1230,7 @@
             document.getElementById('ex14-swap-btn').addEventListener('click', () => ex14SetColor(ex14Color === 'black' ? 'white' : 'black'));
             document.getElementById('ex14-default-btn').addEventListener('click', () => ex14SetColor('black'));
             function ex14Paint(e) {
-                if (!ex14HasMask) { showFeedback(14, 'warn', 'Primero pulsa "Añadir máscara de capa" en el panel de Capas.'); ex14Painting = false; return; }
+                if (!ex14HasMask) { showFeedback(14, 'warn', 'Primero pulsa «Añadir máscara de capa».'); ex14Painting = false; return; }
                 const rect = ex14Canvas.getBoundingClientRect();
                 const x = (e.clientX - rect.left) * (ex14Canvas.width / rect.width);
                 const y = (e.clientY - rect.top) * (ex14Canvas.height / rect.height);
@@ -1303,7 +1240,7 @@
                 if (ex14Color === 'black') ex14Hid = true;
                 if (ex14Color === 'white' && ex14Hid) ex14Recovered = true;
                 ex14Render();
-                if (ex14Hid && ex14Recovered) complete(14, 'Ocultaste con Negro y recuperaste con Blanco usando la máscara de capa.');
+                if (ex14Hid && ex14Recovered) complete(14, 'Ocultaste y recuperaste con máscara de capa.');
             }
             ex14Canvas.addEventListener('pointerdown', (e) => { if (!ex14BrushActive) return; ex14Painting = true; ex14Paint(e); });
             function resetEx14() {
@@ -1351,7 +1288,7 @@
             document.querySelectorAll('.ex15-align-btn').forEach(btn => {
                 btn.addEventListener('click', () => {
                     const mode = btn.dataset.align;
-                    if (ex15Selected.size < 2) { showFeedback(15, 'warn', 'Selecciona al menos 2 objetos para usar las opciones de Align.'); return; }
+                    if (ex15Selected.size < 2) { showFeedback(15, 'warn', 'Selecciona al menos 2 objetos.'); return; }
                     const items = Array.from(ex15Selected).map(k => ex15Shapes[k]);
                     const minX = Math.min(...items.map(el => el.offsetLeft)), maxX = Math.max(...items.map(el => el.offsetLeft + el.offsetWidth));
                     const centerX = (minX + maxX) / 2;
@@ -1367,16 +1304,16 @@
                         if (mode === 'bottom') el.style.top = `${Math.round(maxY - el.offsetHeight)}px`;
                     });
                     ex15Tried.add(mode); btn.querySelector('.ex15-check')?.classList.remove('hidden');
-                    document.getElementById('ex15-progress-badge').textContent = `Probados: ${ex15Tried.size} / 6`;
-                    if (ex15Tried.size === 6) complete(15, 'Probaste los 6 botones del panel Align.');
-                    else showFeedback(15, 'info', `Alineación aplicada (${ex15Tried.size}/6 botones probados).`);
+                    document.getElementById('ex15-progress-badge').textContent = `${ex15Tried.size} / 6`;
+                    if (ex15Tried.size === 6) complete(15, 'Probaste las 6 alineaciones.');
+                    else showFeedback(15, 'info', `Alineación aplicada (${ex15Tried.size}/6).`);
                 });
             });
             document.getElementById('reset-15').addEventListener('click', () => {
                 ex15Selected.clear(); ex15Tried.clear();
                 Object.entries(ex15Shapes).forEach(([key, el]) => { el.classList.add('transition-[left,top]', 'duration-300', 'ease-out'); el.style.left = `${ex15Defaults[key].left}px`; el.style.top = `${ex15Defaults[key].top}px`; });
                 document.querySelectorAll('.ex15-align-btn .ex15-check').forEach(c => c.classList.add('hidden'));
-                document.getElementById('ex15-progress-badge').textContent = 'Probados: 0 / 6'; ex15UpdateUI(); uncomplete(15);
+                document.getElementById('ex15-progress-badge').textContent = '0 / 6'; ex15UpdateUI(); uncomplete(15);
             });
 
             /* Global pointer & keyboard */
@@ -1405,7 +1342,7 @@
                 if (ex6Drag) {
                     ex6Offset = Math.max(-540, Math.min(0, ex6Drag.orig + (e.clientX - ex6Drag.startX)));
                     ex6World.style.transform = `translateX(${ex6Offset}px)`;
-                    if (ex6Offset <= -360) complete(6, 'Te desplazaste por el lienzo con Espacio + Arrastrar.');
+                    if (ex6Offset <= -360) complete(6, 'Desplazamiento completado.');
                 }
                 if (ex8Drag) {
                     if (!(e.shiftKey || keys.shift)) {
@@ -1415,14 +1352,14 @@
                     } else {
                         const next = Math.max(80, Math.min(185, ex8Drag.w + Math.max(e.clientX - ex8Drag.startX, e.clientY - ex8Drag.startY)));
                         ex8Box.style.width = `${next}px`; ex8Box.style.height = `${next}px`;
-                        if (next >= 145) complete(8, 'Escalaste proporcionalmente manteniendo Shift.');
+                        if (next >= 145) complete(8, 'Escalado proporcional listo.');
                     }
                 }
                 if (ex11Drag) {
                     const dx = e.clientX - ex11Drag.startX, dy = e.clientY - ex11Drag.startY;
                     ex11Group.style.left = `${Math.max(8, Math.min(ex11Drag.stage.width - 172, ex11Drag.origLeft + dx))}px`;
                     ex11Group.style.top = `${Math.max(8, Math.min(ex11Drag.stage.height - 96, ex11Drag.origTop + dy))}px`;
-                    if (Math.hypot(dx, dy) >= 40) complete(11, 'Agrupaste y moviste las dos piezas juntas.');
+                    if (Math.hypot(dx, dy) >= 40) complete(11, 'Grupo movido en conjunto.');
                 }
                 if (ex14Painting) ex14Paint(e);
                 if (ex15Drag) {
@@ -1445,7 +1382,7 @@
             });
 
             window.addEventListener('pointerup', () => {
-                if (ex1Drag && ex1Drag.isCopy) complete(1, 'Duplicaste el objeto con Alt/Option + Arrastrar.');
+                if (ex1Drag && ex1Drag.isCopy) complete(1, 'Duplicaste el objeto.');
                 ex1Drag = null; ex4Drag = null;
                 if (ex4Marquee) { ex4Marquee = null; ex4MarqueeEl.classList.add('hidden'); }
                 ex6Drag = null; ex6Viewport.classList.remove('cursor-grabbing');
@@ -1459,18 +1396,18 @@
                 if (e.code === 'Space') { keys.space = true; ex6Viewport.classList.add('cursor-grab'); if (document.activeElement?.tagName !== 'INPUT') e.preventDefault(); }
                 syncLiveKeys();
                 const k = e.key.toLowerCase();
-                if (keys.ctrl && k === 'z' && ex3Deleted) { e.preventDefault(); ex3Deleted = false; ex3Box.classList.remove('opacity-20', 'scale-90'); complete(3, 'Recuperaste el elemento con Ctrl/Cmd + Z.'); }
-                if (keys.ctrl && k === 'd') { e.preventDefault(); ex9El.className = 'px-8 py-5 rounded-xl bg-slate-100 border border-slate-300 text-slate-500 font-semibold text-sm'; ex9El.textContent = 'Sin selección'; complete(9, 'Deseleccionaste con Ctrl/Cmd + D.'); }
-                if (keys.ctrl && k === 'c') { ex10Copied = true; ex10Badge.textContent = 'Copiado ✓ Ahora pulsa Ctrl/Cmd + F'; }
-                if (keys.ctrl && k === 'f') { e.preventDefault(); if (ex10Copied) { ex10Clone.classList.remove('hidden'); ex10Badge.textContent = 'Pegado en el mismo sitio ✓'; complete(10, 'Copiaste y pegaste en el mismo sitio (Ctrl/Cmd + C → F).'); } }
-                if (keys.ctrl && k === 'g') { e.preventDefault(); if (e.shiftKey) { setEx11Grouped(false); showFeedback(11, 'info', 'Grupo desagrupado (Shift + Ctrl/Cmd + G).'); } else { setEx11Grouped(true); showFeedback(11, 'info', '¡Agrupado! Ahora arrastra las piezas juntas para completar.'); } }
+                if (keys.ctrl && k === 'z' && ex3Deleted) { e.preventDefault(); ex3Deleted = false; ex3Box.classList.remove('opacity-20', 'scale-90'); complete(3, 'Elemento recuperado.'); }
+                if (keys.ctrl && k === 'd') { e.preventDefault(); ex9El.className = 'px-8 py-5 rounded-2xl bg-[#f4f5f2] border border-[#273828]/12 text-[#5c665f] font-medium text-sm'; ex9El.textContent = 'Sin selección'; complete(9, 'Selección limpiada.'); }
+                if (keys.ctrl && k === 'c') { ex10Copied = true; ex10Badge.textContent = 'Copiado · Pulsa Ctrl/Cmd + F'; }
+                if (keys.ctrl && k === 'f') { e.preventDefault(); if (ex10Copied) { ex10Clone.classList.remove('hidden'); ex10Badge.textContent = 'Pegado en su sitio ✓'; complete(10, 'Copiado y pegado en el mismo sitio.'); } }
+                if (keys.ctrl && k === 'g') { e.preventDefault(); if (e.shiftKey) { setEx11Grouped(false); showFeedback(11, 'info', 'Grupo desagrupado.'); } else { setEx11Grouped(true); showFeedback(11, 'info', 'Agrupado. Arrastra ambas piezas.'); } }
                 if (keys.ctrl && k === 'i') {
                     e.preventDefault(); ex12Inverted = !ex12Inverted;
-                    ex12Mask.className = ex12Inverted ? 'w-44 h-24 rounded-2xl bg-white text-slate-900 font-bold flex items-center justify-center border-2 border-slate-300 transition shadow' : 'w-44 h-24 rounded-2xl bg-slate-900 text-white font-bold flex items-center justify-center border-2 border-slate-400 transition';
+                    ex12Mask.className = ex12Inverted ? 'w-44 h-24 rounded-2xl bg-white text-[#1e2420] font-medium text-sm flex items-center justify-center border border-[#273828]/15 shadow-sm transition' : 'w-44 h-24 rounded-2xl bg-[#1e2420] text-white font-medium text-sm flex items-center justify-center border border-[#273828]/20 transition';
                     ex12Mask.textContent = ex12Inverted ? 'Máscara: Blanca' : 'Máscara: Negra';
-                    complete(12, 'Invertiste la máscara de capa con Ctrl/Cmd + I.');
+                    complete(12, 'Máscara invertida.');
                 }
-                if (keys.ctrl && k === 's') { e.preventDefault(); ex13Tab.className = 'px-5 py-3 rounded-xl bg-emerald-50 border border-emerald-300 text-emerald-900 font-semibold text-sm'; ex13Tab.textContent = 'proyecto.psd (Guardado)'; complete(13, 'Guardaste el documento con Ctrl/Cmd + S.'); }
+                if (keys.ctrl && k === 's') { e.preventDefault(); ex13Tab.className = 'px-5 py-3 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-900 font-medium text-sm'; ex13Tab.textContent = 'proyecto.psd (Guardado)'; complete(13, 'Documento guardado.'); }
                 if (!keys.ctrl && !keys.alt) {
                     if (k === 'b') ex14BrushActive = true;
                     if (k === 'x') ex14SetColor(ex14Color === 'black' ? 'white' : 'black');
