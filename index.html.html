@@ -756,4 +756,714 @@
                         </button>
                         <span class="w-px h-5 bg-white/15 mx-1"></span>
                         <button type="button" data-align="top" title="Alinear arriba" class="ex15-align-btn relative p-1.5 rounded-lg bg-[#525252] hover:bg-[#666666] border border-white/10 text-slate-100 transition">
-                            <svg class="w-5 h-5" view
+                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="18" height="2" rx="0.5"/><rect x="5" y="7" width="5" height="13" rx="1"/><rect x="13" y="7" width="5" height="9" rx="1"/></svg>
+                            <span class="ex15-check hidden absolute -top-1 -right-1 w-3.5 h-3.5 rounded-full bg-emerald-500 text-white text-[9px] font-bold flex items-center justify-center shadow">✓</span>
+                        </button>
+                        <button type="button" data-align="vcenter" title="Centrar verticalmente" class="ex15-align-btn relative p-1.5 rounded-lg bg-[#525252] hover:bg-[#666666] border border-white/10 text-slate-100 transition">
+                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><rect x="2" y="11" width="20" height="2" rx="0.5"/><rect x="5" y="5" width="5" height="14" rx="1"/><rect x="13" y="7" width="5" height="10" rx="1"/></svg>
+                            <span class="ex15-check hidden absolute -top-1 -right-1 w-3.5 h-3.5 rounded-full bg-emerald-500 text-white text-[9px] font-bold flex items-center justify-center shadow">✓</span>
+                        </button>
+                        <button type="button" data-align="bottom" title="Alinear abajo" class="ex15-align-btn relative p-1.5 rounded-lg bg-[#525252] hover:bg-[#666666] border border-white/10 text-slate-100 transition">
+                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="19" width="18" height="2" rx="0.5"/><rect x="5" y="4" width="5" height="13" rx="1"/><rect x="13" y="8" width="5" height="9" rx="1"/></svg>
+                            <span class="ex15-check hidden absolute -top-1 -right-1 w-3.5 h-3.5 rounded-full bg-emerald-500 text-white text-[9px] font-bold flex items-center justify-center shadow">✓</span>
+                        </button>
+                    </div>
+                </div>
+                <span id="ex15-progress-badge" class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-white/10 text-slate-200 border border-white/10">Probados: 0 / 6</span>
+            </div>
+
+            <!-- Interactive Align Stage -->
+            <div id="ex15-stage" class="dot-board relative h-64 rounded-2xl border border-dashed border-slate-300 overflow-hidden no-select">
+                <div id="ex15-marquee" class="hidden absolute border border-sky-500 bg-sky-500/15 pointer-events-none z-40"></div>
+
+                <div id="ex15-s1" data-s15="s1" class="ex15-shape w-16 h-32 rounded-xl bg-sky-600 text-white font-bold text-xs flex items-center justify-center shadow-md cursor-grab active:cursor-grabbing absolute transition-[left,top] duration-300 ease-out" style="left: 56px; top: 32px; z-index: 2;">A</div>
+                <div id="ex15-s2" data-s15="s2" class="ex15-shape w-24 h-20 rounded-xl bg-orange-500 text-white font-bold text-xs flex items-center justify-center shadow-md cursor-grab active:cursor-grabbing absolute transition-[left,top] duration-300 ease-out" style="left: 240px; top: 120px; z-index: 2;">B</div>
+                <div id="ex15-s3" data-s15="s3" class="ex15-shape w-36 h-12 rounded-xl bg-teal-600 text-white font-bold text-xs flex items-center justify-center shadow-md cursor-grab active:cursor-grabbing absolute transition-[left,top] duration-300 ease-out" style="left: 420px; top: 52px; z-index: 2;">C</div>
+
+                <span class="absolute bottom-2.5 left-3.5 text-[11px] text-slate-400 pointer-events-none">Arrastra los objetos • Clic / Shift + Clic o arrastra un cuadro para seleccionar 2 o más</span>
+            </div>
+        </article>
+    </main>
+
+    <!-- Floating Live Keyboard Bar -->
+    <div class="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 bg-[#273828]/95 backdrop-blur border border-[#273828] shadow-xl rounded-full px-4 py-2 flex items-center gap-2 text-xs font-sans">
+        <span class="text-[11px] font-bold uppercase tracking-wider text-[#E0FE8B]/80 mr-1">TECLAS EN VIVO:</span>
+        <span id="live-alt" class="px-2.5 py-1 rounded-full border border-white/20 bg-white/10 font-bold text-white os-alt">Alt</span>
+        <span id="live-shift" class="px-2.5 py-1 rounded-full border border-white/20 bg-white/10 font-bold text-white">Shift</span>
+        <span id="live-ctrl" class="px-2.5 py-1 rounded-full border border-white/20 bg-white/10 font-bold text-white os-ctrl">Ctrl</span>
+        <span id="live-space" class="px-2.5 py-1 rounded-full border border-white/20 bg-white/10 font-bold text-white">Espacio</span>
+    </div>
+
+    <!-- Shared Right-Click Context Menu -->
+    <div id="context-menu" class="context-menu hidden"></div>
+
+    <script>
+        /* =========================================================
+           CONFIGURACIÓN DE ACCESO — BODEGA.STUDIO + GOOGLE SHEET
+        ========================================================= */
+        const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx8wtvnx5D140b7FFuW18kwjJZp9ZA7VmDEIFpvEYa1_JofBxP_ysqXe5_gO48zCgSo/exec";
+
+        document.addEventListener('DOMContentLoaded', () => {
+            /* ---------- Access Gate Logic ---------- */
+            const accessGate = document.getElementById('access-gate');
+            const accessForm = document.getElementById('access-form');
+            const accessName = document.getElementById('access-name');
+            const accessInput = document.getElementById('access-input');
+            const accessError = document.getElementById('access-error');
+            const accessSubmit = document.getElementById('access-submit');
+            const accessStudentBadge = document.getElementById('access-student-badge');
+            const zipperWelcomeMsg = document.getElementById('zipper-welcome-msg');
+
+            function unlockWorkbook(studentName) {
+                accessGate.classList.add('hidden');
+                if (studentName) {
+                    accessStudentBadge.textContent = `Alumno: ${studentName}`;
+                    zipperWelcomeMsg.textContent = `¡Bienvenido, ${studentName}! Usa tu teclado y ratón directamente sobre cada hoja blanca para completar los 15 retos.`;
+                }
+            }
+
+            if (sessionStorage.getItem('bodega_unlocked') === '1') {
+                unlockWorkbook(sessionStorage.getItem('bodega_student') || '');
+            }
+
+            accessForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const nombreIngresado = (accessName?.value || '').trim();
+                const code = accessInput.value.trim().toUpperCase();
+                accessError.classList.add('hidden');
+
+                if (!nombreIngresado || !code) {
+                    accessError.textContent = 'Escribe tu nombre y tu clave de acceso.';
+                    accessError.classList.remove('hidden');
+                    return;
+                }
+
+                accessSubmit.disabled = true;
+                accessSubmit.textContent = 'Verificando...';
+                try {
+                    const url = `${GOOGLE_SCRIPT_URL}?nombre=${encodeURIComponent(nombreIngresado)}&clave=${encodeURIComponent(code)}`;
+                    const res = await fetch(url);
+                    const data = await res.json();
+
+                    if (data && data.valido) {
+                        const nombreConfirmado = data.nombre || nombreIngresado;
+                        sessionStorage.setItem('bodega_unlocked', '1');
+                        sessionStorage.setItem('bodega_student', nombreConfirmado);
+                        unlockWorkbook(nombreConfirmado);
+                        return;
+                    }
+                    accessError.textContent = 'El nombre y la clave no coinciden o están inactivos.';
+                    accessError.classList.remove('hidden');
+                } catch (err) {
+                    accessError.textContent = 'No se pudo verificar el acceso. Revisa tu conexión.';
+                    accessError.classList.remove('hidden');
+                } finally {
+                    accessSubmit.disabled = false;
+                    accessSubmit.textContent = 'Entrar al cuaderno';
+                }
+            });
+
+            const TOTAL = 15;
+            const completed = new Set();
+            const keys = { alt: false, shift: false, ctrl: false, space: false };
+            const ctxMenu = document.getElementById('context-menu');
+
+            function hideMenu() { ctxMenu.classList.add('hidden'); }
+            document.addEventListener('click', hideMenu);
+
+            function showFeedback(id, type, msg) {
+                const el = document.getElementById(`fb-${id}`);
+                if (!el) return;
+                el.textContent = msg;
+                el.classList.remove('hidden');
+                if (type === 'ok') {
+                    el.className = 'text-xs font-semibold px-4 py-2.5 rounded-xl border bg-emerald-50 border-emerald-200 text-emerald-800';
+                } else if (type === 'warn') {
+                    el.className = 'text-xs font-semibold px-4 py-2.5 rounded-xl border bg-amber-50 border-amber-200 text-amber-800';
+                } else {
+                    el.className = 'text-xs font-semibold px-4 py-2.5 rounded-xl border bg-sky-50 border-sky-200 text-sky-800';
+                }
+            }
+
+            function updateProgress() {
+                const count = completed.size;
+                document.getElementById('progress-text').textContent = `${count} / ${TOTAL} completados`;
+                document.getElementById('progress-bar').style.width = `${(count / TOTAL) * 100}%`;
+            }
+
+            function complete(id, msg) {
+                completed.add(id);
+                document.getElementById(`stamp-${id}`)?.classList.remove('hidden');
+                showFeedback(id, 'ok', `🎉 ¡Excelente! ${msg}`);
+                updateProgress();
+            }
+
+            function uncomplete(id) {
+                completed.delete(id);
+                document.getElementById(`stamp-${id}`)?.classList.add('hidden');
+                document.getElementById(`fb-${id}`)?.classList.add('hidden');
+                updateProgress();
+            }
+
+            function setOS(mode) {
+                const winBtn = document.getElementById('os-win');
+                const macBtn = document.getElementById('os-mac');
+                if (mode === 'win') {
+                    winBtn.className = 'px-2.5 py-1 rounded-lg text-xs font-bold bg-[#273828] text-[#E0FE8B] shadow-sm transition font-sans';
+                    macBtn.className = 'px-2.5 py-1 rounded-lg text-xs font-semibold text-[#273828]/70 hover:text-[#273828] transition font-sans';
+                } else {
+                    macBtn.className = 'px-2.5 py-1 rounded-lg text-xs font-bold bg-[#273828] text-[#E0FE8B] shadow-sm transition font-sans';
+                    winBtn.className = 'px-2.5 py-1 rounded-lg text-xs font-semibold text-[#273828]/70 hover:text-[#273828] transition font-sans';
+                }
+                document.querySelectorAll('.os-alt').forEach(el => el.textContent = mode === 'mac' ? 'Option' : 'Alt');
+                document.querySelectorAll('.os-ctrl').forEach(el => el.textContent = mode === 'mac' ? 'Cmd' : 'Ctrl');
+            }
+            document.getElementById('os-win').addEventListener('click', () => setOS('win'));
+            document.getElementById('os-mac').addEventListener('click', () => setOS('mac'));
+
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const filter = btn.dataset.filter;
+                    document.querySelectorAll('.filter-btn').forEach(b => {
+                        const active = b === btn;
+                        b.className = active
+                            ? 'filter-btn px-3 py-1 rounded-full text-xs font-bold bg-[#273828] text-[#E0FE8B] border border-[#273828] shrink-0 transition'
+                            : 'filter-btn px-3 py-1 rounded-full text-xs font-semibold bg-white text-[#273828] border border-[#273828]/20 hover:border-[#273828]/40 shrink-0 transition';
+                    });
+                    document.querySelectorAll('.exercise-card').forEach(card => {
+                        card.classList.toggle('hidden', filter !== 'all' && card.dataset.app !== filter);
+                    });
+                });
+            });
+
+            function syncLiveKeys() {
+                const paint = (id, active) => {
+                    const el = document.getElementById(id);
+                    if (!el) return;
+                    el.className = active
+                        ? 'px-2.5 py-1 rounded-full border border-[#E0FE8B] bg-[#E0FE8B] font-bold text-[#273828] transition'
+                        : 'px-2.5 py-1 rounded-full border border-white/20 bg-white/10 font-bold text-white transition';
+                };
+                paint('live-alt', keys.alt);
+                paint('live-shift', keys.shift);
+                paint('live-ctrl', keys.ctrl);
+                paint('live-space', keys.space);
+            }
+
+            /* 01 */
+            const ex1Star = document.getElementById('ex1-star');
+            const ex1Clones = document.getElementById('ex1-clones');
+            const ex1Board = document.getElementById('board-1');
+            let ex1Drag = null;
+            ex1Star.addEventListener('pointerdown', (e) => {
+                if (e.button !== 0) return;
+                const board = ex1Board.getBoundingClientRect();
+                const isCopy = e.altKey || keys.alt;
+                const origLeft = parseFloat(ex1Star.style.left) || 56;
+                const origTop = parseFloat(ex1Star.style.top) || 68;
+                let target = ex1Star;
+                if (isCopy) {
+                    const clone = ex1Star.cloneNode(true);
+                    clone.removeAttribute('id');
+                    clone.className = 'w-16 h-16 rounded-2xl bg-gradient-to-br from-sky-500 to-indigo-600 text-white flex items-center justify-center shadow-md absolute pointer-events-none';
+                    clone.style.left = `${origLeft}px`;
+                    clone.style.top = `${origTop}px`;
+                    ex1Clones.appendChild(clone);
+                    target = clone;
+                }
+                ex1Drag = { target, startX: e.clientX, startY: e.clientY, origLeft, origTop, board, isCopy };
+            });
+            document.getElementById('reset-1').addEventListener('click', () => {
+                ex1Star.style.left = '56px'; ex1Star.style.top = '68px'; ex1Clones.innerHTML = ''; uncomplete(1);
+            });
+
+            /* 02 */
+            const ex2Selected = new Set();
+            document.querySelectorAll('.ex2-shape').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const idx = Number(btn.dataset.shape);
+                    if (!e.shiftKey && !keys.shift) {
+                        ex2Selected.clear();
+                        showFeedback(2, 'warn', 'Mantén pulsada Shift mientras haces clic en las 3 figuras.');
+                    }
+                    ex2Selected.add(idx);
+                    document.querySelectorAll('.ex2-shape').forEach(b => {
+                        const active = ex2Selected.has(Number(b.dataset.shape));
+                        b.classList.toggle('border-slate-900', active);
+                        b.classList.toggle('scale-105', active);
+                        b.classList.toggle('border-transparent', !active);
+                    });
+                    if (ex2Selected.size === 3) complete(2, 'Seleccionaste las 3 figuras simultáneamente con Shift + Clic.');
+                });
+            });
+            document.getElementById('reset-2').addEventListener('click', () => {
+                ex2Selected.clear();
+                document.querySelectorAll('.ex2-shape').forEach(b => { b.classList.remove('border-slate-900', 'scale-105'); b.classList.add('border-transparent'); });
+                uncomplete(2);
+            });
+
+            /* 03 */
+            let ex3Deleted = false;
+            const ex3Box = document.getElementById('ex3-box');
+            document.getElementById('ex3-delete').addEventListener('click', () => {
+                ex3Deleted = true; ex3Box.classList.add('opacity-20', 'scale-90');
+                showFeedback(3, 'info', 'Elemento borrado. Ahora pulsa Ctrl/Cmd + Z para deshacer.');
+            });
+            document.getElementById('reset-3').addEventListener('click', () => {
+                ex3Deleted = false; ex3Box.classList.remove('opacity-20', 'scale-90'); uncomplete(3);
+            });
+
+            /* 04 */
+            const ex4Stage = document.getElementById('ex4-stage');
+            const ex4Art = document.getElementById('ex4-art');
+            const ex4Shape = document.getElementById('ex4-shape');
+            const ex4MarqueeEl = document.getElementById('ex4-marquee');
+            let ex4Z = { art: 2, shape: 1 };
+            const ex4Selected = new Set();
+            let ex4Masked = false, ex4Drag = null, ex4Marquee = null;
+
+            function ex4UpdateUI() {
+                [['art', ex4Art], ['shape', ex4Shape]].forEach(([k, el]) => {
+                    const on = ex4Selected.has(k) && !ex4Masked;
+                    el.classList.toggle('ring-2', on); el.classList.toggle('ring-sky-500', on); el.classList.toggle('ring-offset-2', on);
+                });
+            }
+            function ex4OpenMenu(x, y, targetItem) {
+                const both = ex4Selected.has('art') && ex4Selected.has('shape');
+                ctxMenu.innerHTML = '';
+                if (targetItem) {
+                    const bFront = document.createElement('button'); bFront.textContent = 'Enviar delante'; bFront.addEventListener('click', () => ex4Order(targetItem, 'front'));
+                    const bBack = document.createElement('button'); bBack.textContent = 'Enviar detrás'; bBack.addEventListener('click', () => ex4Order(targetItem, 'back'));
+                    ctxMenu.append(bFront, bBack);
+                    const sep = document.createElement('div'); sep.className = 'my-1 border-t border-slate-100'; ctxMenu.appendChild(sep);
+                }
+                const bMask = document.createElement('button'); bMask.textContent = 'Crear máscara de recorte'; bMask.addEventListener('click', ex4ApplyMask);
+                if (!both && !targetItem) bMask.disabled = true;
+                ctxMenu.appendChild(bMask);
+                ctxMenu.style.left = `${x}px`; ctxMenu.style.top = `${y}px`; ctxMenu.classList.remove('hidden');
+            }
+            function ex4Order(item, dir) {
+                hideMenu();
+                const other = item === 'art' ? 'shape' : 'art';
+                ex4Z[item] = dir === 'front' ? 2 : 1; ex4Z[other] = dir === 'front' ? 1 : 2;
+                ex4Art.style.zIndex = String(ex4Z.art); ex4Shape.style.zIndex = String(ex4Z.shape);
+                showFeedback(4, ex4Z.shape > ex4Z.art ? 'info' : 'warn', ex4Z.shape > ex4Z.art ? 'Bien: el círculo está delante. Ahora selecciona ambos y crea la máscara.' : 'La forma debe estar delante de la imagen para recortarla.');
+            }
+            function ex4ApplyMask() {
+                hideMenu();
+                if (!(ex4Selected.has('art') && ex4Selected.has('shape'))) { showFeedback(4, 'warn', 'Selecciona ambos objetos antes de crear la máscara.'); return; }
+                if (ex4Z.shape <= ex4Z.art) { showFeedback(4, 'warn', 'La forma debe estar delante de la imagen.'); return; }
+                ex4Masked = true;
+                const stageRect = ex4Stage.getBoundingClientRect();
+                ex4Art.classList.add('hidden');
+                ex4Shape.style.zIndex = '2';
+                ex4Shape.className = 'w-40 h-40 rounded-full overflow-hidden bg-gradient-to-tr from-indigo-600 via-sky-500 to-amber-300 flex items-center justify-center text-white font-bold shadow-lg border-4 border-white absolute';
+                ex4Shape.style.left = `${Math.round((stageRect.width - 160) / 2)}px`;
+                ex4Shape.style.top = `${Math.round((stageRect.height - 160) / 2)}px`;
+                ex4Shape.textContent = 'Recortado';
+                ex4UpdateUI(); complete(4, 'Creaste la máscara de recorte manualmente en Illustrator.');
+            }
+            function bindEx4Item(el, item) {
+                el.addEventListener('pointerdown', (e) => {
+                    if (e.button !== 0 || ex4Masked) return;
+                    e.stopPropagation();
+                    if (e.shiftKey || keys.shift) { ex4Selected.has(item) ? ex4Selected.delete(item) : ex4Selected.add(item); }
+                    else if (!ex4Selected.has(item)) { ex4Selected.clear(); ex4Selected.add(item); }
+                    ex4UpdateUI();
+                    ex4Drag = { el, startX: e.clientX, startY: e.clientY, origLeft: parseFloat(el.style.left) || 0, origTop: parseFloat(el.style.top) || 0, stage: ex4Stage.getBoundingClientRect() };
+                });
+                el.addEventListener('contextmenu', (e) => {
+                    e.preventDefault(); e.stopPropagation(); if (ex4Masked) return;
+                    if (!ex4Selected.has(item)) { ex4Selected.clear(); ex4Selected.add(item); ex4UpdateUI(); }
+                    ex4OpenMenu(e.clientX, e.clientY, item);
+                });
+            }
+            bindEx4Item(ex4Art, 'art'); bindEx4Item(ex4Shape, 'shape');
+            ex4Stage.addEventListener('pointerdown', (e) => {
+                if (e.button !== 0 || ex4Masked) return;
+                const stage = ex4Stage.getBoundingClientRect();
+                if (!e.shiftKey && !keys.shift) { ex4Selected.clear(); ex4UpdateUI(); }
+                ex4Marquee = { startX: e.clientX - stage.left, startY: e.clientY - stage.top, stage };
+                ex4MarqueeEl.style.left = `${ex4Marquee.startX}px`; ex4MarqueeEl.style.top = `${ex4Marquee.startY}px`;
+                ex4MarqueeEl.style.width = '0px'; ex4MarqueeEl.style.height = '0px'; ex4MarqueeEl.classList.remove('hidden');
+            });
+            ex4Stage.addEventListener('contextmenu', (e) => { e.preventDefault(); if (!ex4Masked) ex4OpenMenu(e.clientX, e.clientY, null); });
+            document.getElementById('reset-4').addEventListener('click', () => {
+                ex4Z = { art: 2, shape: 1 }; ex4Selected.clear(); ex4Masked = false; ex4Drag = null; ex4Marquee = null;
+                ex4Art.className = 'w-40 h-40 rounded-2xl bg-gradient-to-tr from-indigo-600 via-sky-500 to-amber-300 flex items-end p-3 text-white font-bold text-xs shadow-md cursor-grab active:cursor-grabbing absolute';
+                ex4Art.style.left = '220px'; ex4Art.style.top = '38px'; ex4Art.style.zIndex = '2'; ex4Art.textContent = 'Imagen base';
+                ex4Shape.className = 'w-32 h-32 rounded-full border-4 border-amber-400 bg-amber-300/70 flex items-center justify-center text-slate-900 font-bold text-xs shadow cursor-grab active:cursor-grabbing absolute';
+                ex4Shape.style.left = '110px'; ex4Shape.style.top = '54px'; ex4Shape.style.zIndex = '1'; ex4Shape.textContent = 'Forma';
+                ex4MarqueeEl.classList.add('hidden'); ex4UpdateUI(); uncomplete(4);
+            });
+
+            /* 05 */
+            let ex5OrderList = ['amber', 'sky', 'purple'];
+            function ex5SyncZ() {
+                ex5OrderList.forEach((name, idx) => { document.getElementById(`ex5-${name}`).style.zIndex = String(idx + 1); });
+                if (ex5OrderList[0] === 'purple') complete(5, 'Enviaste la pieza Morada al fondo correctamente.');
+            }
+            document.querySelectorAll('.ex5-card').forEach(card => {
+                card.addEventListener('contextmenu', (e) => {
+                    e.preventDefault(); e.stopPropagation();
+                    const name = card.dataset.ex5;
+                    ctxMenu.innerHTML = '';
+                    [
+                        { label: 'Traer al frente', fn: () => { ex5OrderList = ex5OrderList.filter(x => x !== name); ex5OrderList.push(name); } },
+                        { label: 'Hacia adelante', fn: () => { const i = ex5OrderList.indexOf(name); if (i < 2) [ex5OrderList[i], ex5OrderList[i + 1]] = [ex5OrderList[i + 1], ex5OrderList[i]]; } },
+                        { label: 'Hacia atrás', fn: () => { const i = ex5OrderList.indexOf(name); if (i > 0) [ex5OrderList[i], ex5OrderList[i - 1]] = [ex5OrderList[i - 1], ex5OrderList[i]]; } },
+                        { label: 'Enviar detrás', fn: () => { ex5OrderList = ex5OrderList.filter(x => x !== name); ex5OrderList.unshift(name); } }
+                    ].forEach(a => {
+                        const btn = document.createElement('button'); btn.textContent = a.label;
+                        btn.addEventListener('click', () => { hideMenu(); a.fn(); ex5SyncZ(); });
+                        ctxMenu.appendChild(btn);
+                    });
+                    ctxMenu.style.left = `${e.clientX}px`; ctxMenu.style.top = `${e.clientY}px`; ctxMenu.classList.remove('hidden');
+                });
+            });
+            document.getElementById('reset-5').addEventListener('click', () => { ex5OrderList = ['amber', 'sky', 'purple']; ex5SyncZ(); uncomplete(5); });
+
+            /* 06 */
+            const ex6Viewport = document.getElementById('ex6-viewport');
+            const ex6World = document.getElementById('ex6-world');
+            let ex6Drag = null, ex6Offset = 0;
+            ex6Viewport.addEventListener('pointerdown', (e) => {
+                if (!keys.space) { showFeedback(6, 'warn', 'Mantén pulsada la barra espaciadora para activar la mano.'); return; }
+                ex6Viewport.classList.add('cursor-grabbing'); ex6Drag = { startX: e.clientX, orig: ex6Offset };
+            });
+            document.getElementById('reset-6').addEventListener('click', () => { ex6Offset = 0; ex6World.style.transform = 'translateX(0px)'; uncomplete(6); });
+
+            /* 07 */
+            const ex7Box = document.getElementById('ex7-box');
+            const ex7Target = document.getElementById('ex7-target');
+            const ex7Pct = document.getElementById('ex7-pct');
+            let ex7Scale = 1;
+            ex7Box.addEventListener('wheel', (e) => {
+                if (!keys.alt) { showFeedback(7, 'warn', 'Mantén Alt / Option mientras giras la rueda del ratón.'); return; }
+                e.preventDefault();
+                ex7Scale = Math.min(2.0, Math.max(0.6, ex7Scale + (e.deltaY < 0 ? 0.12 : -0.12)));
+                ex7Target.style.transform = `scale(${ex7Scale})`;
+                const pct = Math.round(ex7Scale * 100);
+                ex7Pct.textContent = `${pct}%`;
+                if (pct >= 150) complete(7, `Alcanzaste ${pct}% de zoom con Alt/Option + Rueda.`);
+            }, { passive: false });
+            document.getElementById('reset-7').addEventListener('click', () => { ex7Scale = 1; ex7Target.style.transform = 'scale(1)'; ex7Pct.textContent = '100%'; uncomplete(7); });
+
+            /* 08 */
+            const ex8Box = document.getElementById('ex8-box');
+            const ex8Handle = document.getElementById('ex8-handle');
+            let ex8Drag = null;
+            ex8Handle.addEventListener('pointerdown', (e) => {
+                e.stopPropagation();
+                ex8Drag = { startX: e.clientX, startY: e.clientY, w: ex8Box.offsetWidth, h: ex8Box.offsetHeight };
+            });
+            document.getElementById('reset-8').addEventListener('click', () => { ex8Box.style.width = '110px'; ex8Box.style.height = '110px'; uncomplete(8); });
+
+            /* 09 */
+            const ex9El = document.getElementById('ex9-marquee');
+            document.getElementById('reset-9').addEventListener('click', () => {
+                ex9El.className = 'marching-ants px-8 py-5 rounded-xl bg-sky-50 text-sky-900 font-semibold text-sm'; ex9El.textContent = 'Selección activa'; uncomplete(9);
+            });
+
+            /* 10 */
+            let ex10Copied = false;
+            const ex10Clone = document.getElementById('ex10-clone');
+            const ex10Badge = document.getElementById('ex10-badge');
+            document.getElementById('reset-10').addEventListener('click', () => { ex10Copied = false; ex10Clone.classList.add('hidden'); ex10Badge.textContent = 'Esperando copia…'; uncomplete(10); });
+
+            /* 11 */
+            const ex11Stage = document.getElementById('ex11-stage');
+            const ex11Group = document.getElementById('ex11-group');
+            let ex11Grouped = false, ex11Drag = null;
+            function setEx11Grouped(state) {
+                ex11Grouped = state;
+                ex11Group.classList.toggle('border-sky-500', state); ex11Group.classList.toggle('bg-sky-50/70', state); ex11Group.classList.toggle('border-transparent', !state);
+            }
+            ex11Group.addEventListener('pointerdown', (e) => {
+                if (!ex11Grouped) { showFeedback(11, 'warn', 'Primero pulsa Ctrl/Cmd + G para agrupar las piezas.'); return; }
+                ex11Drag = { startX: e.clientX, startY: e.clientY, origLeft: parseFloat(ex11Group.style.left) || 48, origTop: parseFloat(ex11Group.style.top) || 44, stage: ex11Stage.getBoundingClientRect() };
+            });
+            document.getElementById('reset-11').addEventListener('click', () => { setEx11Grouped(false); ex11Group.style.left = '48px'; ex11Group.style.top = '44px'; uncomplete(11); });
+
+            /* 12 */
+            let ex12Inverted = false;
+            const ex12Mask = document.getElementById('ex12-mask');
+            document.getElementById('reset-12').addEventListener('click', () => {
+                ex12Inverted = false;
+                ex12Mask.className = 'w-44 h-24 rounded-2xl bg-slate-900 text-white font-bold flex items-center justify-center border-2 border-slate-400 transition';
+                ex12Mask.textContent = 'Máscara: Negra'; uncomplete(12);
+            });
+
+            /* 13 */
+            const ex13Tab = document.getElementById('ex13-tab');
+            document.getElementById('reset-13').addEventListener('click', () => {
+                ex13Tab.className = 'px-5 py-3 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 font-semibold text-sm';
+                ex13Tab.textContent = 'proyecto.psd* (Sin guardar)'; uncomplete(13);
+            });
+
+            /* 14 */
+            const ex14Canvas = document.getElementById('ex14-canvas');
+            const ex14Ctx = ex14Canvas.getContext('2d');
+            const ex14Thumb = document.getElementById('ex14-mask-thumb');
+            const ex14ThumbCtx = ex14Thumb.getContext('2d');
+            const ex14Art = document.createElement('canvas'); ex14Art.width = ex14Canvas.width; ex14Art.height = ex14Canvas.height;
+            const ex14Mask = document.createElement('canvas'); ex14Mask.width = ex14Canvas.width; ex14Mask.height = ex14Canvas.height;
+            const ex14MaskCtx = ex14Mask.getContext('2d');
+            let ex14HasMask = false, ex14BrushActive = true, ex14Color = 'black', ex14Painting = false, ex14Hid = false, ex14Recovered = false;
+
+            function ex14DrawArt() {
+                const c = ex14Art.getContext('2d'), w = ex14Art.width, h = ex14Art.height;
+                const bg = c.createLinearGradient(0, 0, w, h);
+                bg.addColorStop(0, '#0f172a'); bg.addColorStop(0.55, '#1e293b'); bg.addColorStop(1, '#334155');
+                c.fillStyle = bg; c.fillRect(0, 0, w, h);
+                const rad = c.createRadialGradient(380, 110, 20, 380, 110, 280);
+                rad.addColorStop(0, 'rgba(56,189,248,0.35)'); rad.addColorStop(1, 'rgba(15,23,42,0)');
+                c.fillStyle = rad; c.fillRect(0, 0, w, h);
+                c.fillStyle = '#020617';
+                c.beginPath(); c.moveTo(210, 165); c.lineTo(260, 120); c.lineTo(360, 108); c.lineTo(435, 130); c.lineTo(540, 138); c.lineTo(560, 165); c.closePath(); c.fill();
+                c.fillStyle = '#facc15'; c.fillRect(520, 145, 22, 6);
+                c.fillStyle = '#38bdf8';
+                c.beginPath(); c.moveTo(310, 124); c.lineTo(370, 116); c.lineTo(410, 132); c.lineTo(315, 132); c.closePath(); c.fill();
+                [275, 485].forEach(cx => { c.fillStyle = '#0f172a'; c.beginPath(); c.arc(cx, 165, 24, 0, Math.PI * 2); c.fill(); c.strokeStyle = '#94a3b8'; c.lineWidth = 3; c.stroke(); });
+                c.fillStyle = 'rgba(255,255,255,0.9)'; c.font = 'bold 16px Inter, sans-serif';
+                c.fillText('Pinta aquí con el Pincel (Negro oculta / Blanco recupera)', 26, 36);
+            }
+            function ex14Render() {
+                const w = ex14Canvas.width, h = ex14Canvas.height;
+                ex14Ctx.clearRect(0, 0, w, h); ex14Ctx.drawImage(ex14Art, 0, 0);
+                if (ex14HasMask) {
+                    const temp = document.createElement('canvas'); temp.width = w; temp.height = h;
+                    const t = temp.getContext('2d'); t.drawImage(ex14Mask, 0, 0);
+                    const img = t.getImageData(0, 0, w, h);
+                    for (let i = 0; i < img.data.length; i += 4) img.data[i + 3] = img.data[i];
+                    t.putImageData(img, 0, 0);
+                    ex14Ctx.globalCompositeOperation = 'destination-in'; ex14Ctx.drawImage(temp, 0, 0); ex14Ctx.globalCompositeOperation = 'source-over';
+                    ex14ThumbCtx.clearRect(0, 0, ex14Thumb.width, ex14Thumb.height); ex14ThumbCtx.drawImage(ex14Mask, 0, 0, ex14Thumb.width, ex14Thumb.height);
+                }
+            }
+            function ex14SetColor(color) {
+                ex14Color = color;
+                const b = document.getElementById('ex14-swatch-black'), w = document.getElementById('ex14-swatch-white');
+                if (color === 'black') {
+                    b.className = 'w-6 h-6 rounded bg-slate-950 border-2 border-sky-500 ring-2 ring-sky-200';
+                    w.className = 'w-6 h-6 rounded bg-white border-2 border-slate-300';
+                    document.getElementById('ex14-color-text').textContent = 'Color: Negro (oculta)';
+                } else {
+                    w.className = 'w-6 h-6 rounded bg-white border-2 border-sky-500 ring-2 ring-sky-200';
+                    b.className = 'w-6 h-6 rounded bg-slate-950 border-2 border-slate-300';
+                    document.getElementById('ex14-color-text').textContent = 'Color: Blanco (recupera)';
+                }
+            }
+            document.getElementById('ex14-add-mask-btn').addEventListener('click', () => {
+                ex14HasMask = true;
+                document.getElementById('ex14-chain').classList.remove('hidden');
+                document.getElementById('ex14-mask-slot').classList.remove('hidden');
+                document.getElementById('ex14-mask-status').textContent = 'Máscara activa [ ]';
+                showFeedback(14, 'info', 'Máscara añadida. Pinta con Negro para ocultar y luego con Blanco (X) para recuperar.');
+                ex14Render();
+            });
+            document.getElementById('ex14-tool-brush').addEventListener('click', () => { ex14BrushActive = true; });
+            document.getElementById('ex14-swatch-black').addEventListener('click', () => ex14SetColor('black'));
+            document.getElementById('ex14-swatch-white').addEventListener('click', () => ex14SetColor('white'));
+            document.getElementById('ex14-swap-btn').addEventListener('click', () => ex14SetColor(ex14Color === 'black' ? 'white' : 'black'));
+            document.getElementById('ex14-default-btn').addEventListener('click', () => ex14SetColor('black'));
+            function ex14Paint(e) {
+                if (!ex14HasMask) { showFeedback(14, 'warn', 'Primero pulsa "Añadir máscara de capa" en el panel de Capas.'); ex14Painting = false; return; }
+                const rect = ex14Canvas.getBoundingClientRect();
+                const x = (e.clientX - rect.left) * (ex14Canvas.width / rect.width);
+                const y = (e.clientY - rect.top) * (ex14Canvas.height / rect.height);
+                const r = Number(document.getElementById('ex14-size').value) / 2;
+                ex14MaskCtx.fillStyle = ex14Color === 'black' ? '#000000' : '#ffffff';
+                ex14MaskCtx.beginPath(); ex14MaskCtx.arc(x, y, r, 0, Math.PI * 2); ex14MaskCtx.fill();
+                if (ex14Color === 'black') ex14Hid = true;
+                if (ex14Color === 'white' && ex14Hid) ex14Recovered = true;
+                ex14Render();
+                if (ex14Hid && ex14Recovered) complete(14, 'Ocultaste con Negro y recuperaste con Blanco usando la máscara de capa.');
+            }
+            ex14Canvas.addEventListener('pointerdown', (e) => { if (!ex14BrushActive) return; ex14Painting = true; ex14Paint(e); });
+            function resetEx14() {
+                ex14HasMask = false; ex14Hid = false; ex14Recovered = false;
+                ex14MaskCtx.fillStyle = '#ffffff'; ex14MaskCtx.fillRect(0, 0, ex14Mask.width, ex14Mask.height);
+                document.getElementById('ex14-chain').classList.add('hidden');
+                document.getElementById('ex14-mask-slot').classList.add('hidden');
+                document.getElementById('ex14-mask-status').textContent = 'Sin máscara de capa';
+                ex14SetColor('black'); ex14Render(); uncomplete(14);
+            }
+            document.getElementById('reset-14').addEventListener('click', resetEx14);
+
+            /* 15 */
+            const ex15Stage = document.getElementById('ex15-stage');
+            const ex15MarqueeEl = document.getElementById('ex15-marquee');
+            const ex15Shapes = { s1: document.getElementById('ex15-s1'), s2: document.getElementById('ex15-s2'), s3: document.getElementById('ex15-s3') };
+            const ex15Defaults = { s1: { left: 56, top: 32 }, s2: { left: 240, top: 120 }, s3: { left: 420, top: 52 } };
+            const ex15Selected = new Set(), ex15Tried = new Set();
+            let ex15Drag = null, ex15Marquee = null;
+
+            function ex15UpdateUI() {
+                Object.entries(ex15Shapes).forEach(([key, el]) => {
+                    const on = ex15Selected.has(key);
+                    el.classList.toggle('ring-2', on); el.classList.toggle('ring-sky-500', on); el.classList.toggle('ring-offset-2', on);
+                });
+            }
+            Object.entries(ex15Shapes).forEach(([key, el]) => {
+                el.addEventListener('pointerdown', (e) => {
+                    if (e.button !== 0) return; e.stopPropagation();
+                    if (e.shiftKey || keys.shift) { ex15Selected.has(key) ? ex15Selected.delete(key) : ex15Selected.add(key); }
+                    else if (!ex15Selected.has(key)) { ex15Selected.clear(); ex15Selected.add(key); }
+                    ex15UpdateUI();
+                    el.classList.remove('transition-[left,top]', 'duration-300', 'ease-out');
+                    ex15Drag = { key, el, startX: e.clientX, startY: e.clientY, origLeft: parseFloat(el.style.left) || 0, origTop: parseFloat(el.style.top) || 0, stage: ex15Stage.getBoundingClientRect() };
+                });
+            });
+            ex15Stage.addEventListener('pointerdown', (e) => {
+                if (e.button !== 0) return;
+                const stage = ex15Stage.getBoundingClientRect();
+                if (!e.shiftKey && !keys.shift) { ex15Selected.clear(); ex15UpdateUI(); }
+                ex15Marquee = { startX: e.clientX - stage.left, startY: e.clientY - stage.top, stage };
+                ex15MarqueeEl.style.left = `${ex15Marquee.startX}px`; ex15MarqueeEl.style.top = `${ex15Marquee.startY}px`;
+                ex15MarqueeEl.style.width = '0px'; ex15MarqueeEl.style.height = '0px'; ex15MarqueeEl.classList.remove('hidden');
+            });
+            document.querySelectorAll('.ex15-align-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const mode = btn.dataset.align;
+                    if (ex15Selected.size < 2) { showFeedback(15, 'warn', 'Selecciona al menos 2 objetos para usar las opciones de Align.'); return; }
+                    const items = Array.from(ex15Selected).map(k => ex15Shapes[k]);
+                    const minX = Math.min(...items.map(el => el.offsetLeft)), maxX = Math.max(...items.map(el => el.offsetLeft + el.offsetWidth));
+                    const centerX = (minX + maxX) / 2;
+                    const minY = Math.min(...items.map(el => el.offsetTop)), maxY = Math.max(...items.map(el => el.offsetTop + el.offsetHeight));
+                    const centerY = (minY + maxY) / 2;
+                    items.forEach(el => {
+                        el.classList.add('transition-[left,top]', 'duration-300', 'ease-out');
+                        if (mode === 'left') el.style.left = `${Math.round(minX)}px`;
+                        if (mode === 'hcenter') el.style.left = `${Math.round(centerX - el.offsetWidth / 2)}px`;
+                        if (mode === 'right') el.style.left = `${Math.round(maxX - el.offsetWidth)}px`;
+                        if (mode === 'top') el.style.top = `${Math.round(minY)}px`;
+                        if (mode === 'vcenter') el.style.top = `${Math.round(centerY - el.offsetHeight / 2)}px`;
+                        if (mode === 'bottom') el.style.top = `${Math.round(maxY - el.offsetHeight)}px`;
+                    });
+                    ex15Tried.add(mode); btn.querySelector('.ex15-check')?.classList.remove('hidden');
+                    document.getElementById('ex15-progress-badge').textContent = `Probados: ${ex15Tried.size} / 6`;
+                    if (ex15Tried.size === 6) complete(15, 'Probaste los 6 botones del panel Align.');
+                    else showFeedback(15, 'info', `Alineación aplicada (${ex15Tried.size}/6 botones probados).`);
+                });
+            });
+            document.getElementById('reset-15').addEventListener('click', () => {
+                ex15Selected.clear(); ex15Tried.clear();
+                Object.entries(ex15Shapes).forEach(([key, el]) => { el.classList.add('transition-[left,top]', 'duration-300', 'ease-out'); el.style.left = `${ex15Defaults[key].left}px`; el.style.top = `${ex15Defaults[key].top}px`; });
+                document.querySelectorAll('.ex15-align-btn .ex15-check').forEach(c => c.classList.add('hidden'));
+                document.getElementById('ex15-progress-badge').textContent = 'Probados: 0 / 6'; ex15UpdateUI(); uncomplete(15);
+            });
+
+            /* Global pointer & keyboard */
+            window.addEventListener('pointermove', (e) => {
+                if (ex1Drag) {
+                    ex1Drag.target.style.left = `${Math.max(8, Math.min(ex1Drag.board.width - 72, ex1Drag.origLeft + (e.clientX - ex1Drag.startX)))}px`;
+                    ex1Drag.target.style.top = `${Math.max(8, Math.min(ex1Drag.board.height - 72, ex1Drag.origTop + (e.clientY - ex1Drag.startY)))}px`;
+                }
+                if (ex4Drag) {
+                    ex4Drag.el.style.left = `${Math.max(8, Math.min(ex4Drag.stage.width - ex4Drag.el.offsetWidth - 8, ex4Drag.origLeft + (e.clientX - ex4Drag.startX)))}px`;
+                    ex4Drag.el.style.top = `${Math.max(8, Math.min(ex4Drag.stage.height - ex4Drag.el.offsetHeight - 22, ex4Drag.origTop + (e.clientY - ex4Drag.startY)))}px`;
+                }
+                if (ex4Marquee) {
+                    const cx = Math.max(0, Math.min(ex4Marquee.stage.width, e.clientX - ex4Marquee.stage.left));
+                    const cy = Math.max(0, Math.min(ex4Marquee.stage.height, e.clientY - ex4Marquee.stage.top));
+                    const left = Math.min(ex4Marquee.startX, cx), top = Math.min(ex4Marquee.startY, cy), width = Math.abs(cx - ex4Marquee.startX), height = Math.abs(cy - ex4Marquee.startY);
+                    ex4MarqueeEl.style.left = `${left}px`; ex4MarqueeEl.style.top = `${top}px`; ex4MarqueeEl.style.width = `${width}px`; ex4MarqueeEl.style.height = `${height}px`;
+                    const mRect = { left, top, right: left + width, bottom: top + height };
+                    [['art', ex4Art], ['shape', ex4Shape]].forEach(([item, el]) => {
+                        const r = { left: el.offsetLeft, top: el.offsetTop, right: el.offsetLeft + el.offsetWidth, bottom: el.offsetTop + el.offsetHeight };
+                        const hit = !(r.right < mRect.left || r.left > mRect.right || r.bottom < mRect.top || r.top > mRect.bottom);
+                        hit ? ex4Selected.add(item) : ex4Selected.delete(item);
+                    });
+                    ex4UpdateUI();
+                }
+                if (ex6Drag) {
+                    ex6Offset = Math.max(-540, Math.min(0, ex6Drag.orig + (e.clientX - ex6Drag.startX)));
+                    ex6World.style.transform = `translateX(${ex6Offset}px)`;
+                    if (ex6Offset <= -360) complete(6, 'Te desplazaste por el lienzo con Espacio + Arrastrar.');
+                }
+                if (ex8Drag) {
+                    if (!(e.shiftKey || keys.shift)) {
+                        ex8Box.style.width = `${Math.max(70, ex8Drag.w + (e.clientX - ex8Drag.startX))}px`;
+                        ex8Box.style.height = `${Math.max(70, ex8Drag.h + (e.clientY - ex8Drag.startY))}px`;
+                        showFeedback(8, 'warn', 'Deformado: mantén Shift para escalar proporcionalmente.');
+                    } else {
+                        const next = Math.max(80, Math.min(185, ex8Drag.w + Math.max(e.clientX - ex8Drag.startX, e.clientY - ex8Drag.startY)));
+                        ex8Box.style.width = `${next}px`; ex8Box.style.height = `${next}px`;
+                        if (next >= 145) complete(8, 'Escalaste proporcionalmente manteniendo Shift.');
+                    }
+                }
+                if (ex11Drag) {
+                    const dx = e.clientX - ex11Drag.startX, dy = e.clientY - ex11Drag.startY;
+                    ex11Group.style.left = `${Math.max(8, Math.min(ex11Drag.stage.width - 172, ex11Drag.origLeft + dx))}px`;
+                    ex11Group.style.top = `${Math.max(8, Math.min(ex11Drag.stage.height - 96, ex11Drag.origTop + dy))}px`;
+                    if (Math.hypot(dx, dy) >= 40) complete(11, 'Agrupaste y moviste las dos piezas juntas.');
+                }
+                if (ex14Painting) ex14Paint(e);
+                if (ex15Drag) {
+                    ex15Drag.el.style.left = `${Math.max(8, Math.min(ex15Drag.stage.width - ex15Drag.el.offsetWidth - 8, ex15Drag.origLeft + (e.clientX - ex15Drag.startX)))}px`;
+                    ex15Drag.el.style.top = `${Math.max(8, Math.min(ex15Drag.stage.height - ex15Drag.el.offsetHeight - 22, ex15Drag.origTop + (e.clientY - ex15Drag.startY)))}px`;
+                }
+                if (ex15Marquee) {
+                    const cx = Math.max(0, Math.min(ex15Marquee.stage.width, e.clientX - ex15Marquee.stage.left));
+                    const cy = Math.max(0, Math.min(ex15Marquee.stage.height, e.clientY - ex15Marquee.stage.top));
+                    const left = Math.min(ex15Marquee.startX, cx), top = Math.min(ex15Marquee.startY, cy), width = Math.abs(cx - ex15Marquee.startX), height = Math.abs(cy - ex15Marquee.startY);
+                    ex15MarqueeEl.style.left = `${left}px`; ex15MarqueeEl.style.top = `${top}px`; ex15MarqueeEl.style.width = `${width}px`; ex15MarqueeEl.style.height = `${height}px`;
+                    const mRect = { left, top, right: left + width, bottom: top + height };
+                    Object.entries(ex15Shapes).forEach(([key, el]) => {
+                        const r = { left: el.offsetLeft, top: el.offsetTop, right: el.offsetLeft + el.offsetWidth, bottom: el.offsetTop + el.offsetHeight };
+                        const hit = !(r.right < mRect.left || r.left > mRect.right || r.bottom < mRect.top || r.top > mRect.bottom);
+                        hit ? ex15Selected.add(key) : ex15Selected.delete(key);
+                    });
+                    ex15UpdateUI();
+                }
+            });
+
+            window.addEventListener('pointerup', () => {
+                if (ex1Drag && ex1Drag.isCopy) complete(1, 'Duplicaste el objeto con Alt/Option + Arrastrar.');
+                ex1Drag = null; ex4Drag = null;
+                if (ex4Marquee) { ex4Marquee = null; ex4MarqueeEl.classList.add('hidden'); }
+                ex6Drag = null; ex6Viewport.classList.remove('cursor-grabbing');
+                ex8Drag = null; ex11Drag = null; ex14Painting = false;
+                if (ex15Drag) { ex15Drag.el.classList.add('transition-[left,top]', 'duration-300', 'ease-out'); ex15Drag = null; }
+                if (ex15Marquee) { ex15Marquee = null; ex15MarqueeEl.classList.add('hidden'); }
+            });
+
+            window.addEventListener('keydown', (e) => {
+                keys.alt = e.altKey; keys.shift = e.shiftKey; keys.ctrl = e.ctrlKey || e.metaKey;
+                if (e.code === 'Space') { keys.space = true; ex6Viewport.classList.add('cursor-grab'); if (document.activeElement?.tagName !== 'INPUT') e.preventDefault(); }
+                syncLiveKeys();
+                const k = e.key.toLowerCase();
+                if (keys.ctrl && k === 'z' && ex3Deleted) { e.preventDefault(); ex3Deleted = false; ex3Box.classList.remove('opacity-20', 'scale-90'); complete(3, 'Recuperaste el elemento con Ctrl/Cmd + Z.'); }
+                if (keys.ctrl && k === 'd') { e.preventDefault(); ex9El.className = 'px-8 py-5 rounded-xl bg-slate-100 border border-slate-300 text-slate-500 font-semibold text-sm'; ex9El.textContent = 'Sin selección'; complete(9, 'Deseleccionaste con Ctrl/Cmd + D.'); }
+                if (keys.ctrl && k === 'c') { ex10Copied = true; ex10Badge.textContent = 'Copiado ✓ Ahora pulsa Ctrl/Cmd + F'; }
+                if (keys.ctrl && k === 'f') { e.preventDefault(); if (ex10Copied) { ex10Clone.classList.remove('hidden'); ex10Badge.textContent = 'Pegado en el mismo sitio ✓'; complete(10, 'Copiaste y pegaste en el mismo sitio (Ctrl/Cmd + C → F).'); } }
+                if (keys.ctrl && k === 'g') { e.preventDefault(); if (e.shiftKey) { setEx11Grouped(false); showFeedback(11, 'info', 'Grupo desagrupado (Shift + Ctrl/Cmd + G).'); } else { setEx11Grouped(true); showFeedback(11, 'info', '¡Agrupado! Ahora arrastra las piezas juntas para completar.'); } }
+                if (keys.ctrl && k === 'i') {
+                    e.preventDefault(); ex12Inverted = !ex12Inverted;
+                    ex12Mask.className = ex12Inverted ? 'w-44 h-24 rounded-2xl bg-white text-slate-900 font-bold flex items-center justify-center border-2 border-slate-300 transition shadow' : 'w-44 h-24 rounded-2xl bg-slate-900 text-white font-bold flex items-center justify-center border-2 border-slate-400 transition';
+                    ex12Mask.textContent = ex12Inverted ? 'Máscara: Blanca' : 'Máscara: Negra';
+                    complete(12, 'Invertiste la máscara de capa con Ctrl/Cmd + I.');
+                }
+                if (keys.ctrl && k === 's') { e.preventDefault(); ex13Tab.className = 'px-5 py-3 rounded-xl bg-emerald-50 border border-emerald-300 text-emerald-900 font-semibold text-sm'; ex13Tab.textContent = 'proyecto.psd (Guardado)'; complete(13, 'Guardaste el documento con Ctrl/Cmd + S.'); }
+                if (!keys.ctrl && !keys.alt) {
+                    if (k === 'b') ex14BrushActive = true;
+                    if (k === 'x') ex14SetColor(ex14Color === 'black' ? 'white' : 'black');
+                    if (k === 'd') ex14SetColor('black');
+                }
+            });
+
+            window.addEventListener('keyup', (e) => {
+                keys.alt = e.altKey; keys.shift = e.shiftKey; keys.ctrl = e.ctrlKey || e.metaKey;
+                if (e.code === 'Space') { keys.space = false; ex6Viewport.classList.remove('cursor-grab', 'cursor-grabbing'); }
+                syncLiveKeys();
+            });
+
+            setOS('win');
+            ex14DrawArt();
+            resetEx14();
+            updateProgress();
+        });
+    </script>
+</body>
+</html>
