@@ -181,6 +181,7 @@
 <body class="text-[#1F2220] antialiased">
 
     <!-- Access Gate Modal (Nombre + Clave validados en Google Sheet) -->
+  <!-- Access Gate Modal (Solo Clave validada en Google Sheet) -->
     <div id="access-gate" class="fixed inset-0 z-[100] bg-[#1F2220]/80 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="w-full max-w-md bg-white rounded-3xl border border-[#273828]/15 shadow-2xl overflow-hidden">
             <!-- Top Brand Strip -->
@@ -191,6 +192,32 @@
                     <h2 class="font-display font-bold text-2xl text-white leading-tight tracking-wide">Acceso al Cuaderno</h2>
                 </div>
             </div>
+
+            <div class="p-6 space-y-4">
+                <p class="text-xs sm:text-sm text-[#1F2220]/80 leading-relaxed font-sans">
+                    <strong class="text-[#273828]">¡Hola! Soy Zipper.</strong> Escribe tu clave de acceso para desbloquear los 15 ejercicios interactivos de Photoshop e Illustrator.
+                </p>
+
+                <form id="access-form" class="space-y-3">
+                    <div>
+                        <label for="access-input" class="block text-[11px] font-bold uppercase tracking-wider text-[#273828]/70 mb-1.5 font-sans">Clave de acceso</label>
+                        <input id="access-input" type="password" placeholder="Tu clave aquí" autocomplete="off"
+                            class="w-full px-4 py-3 rounded-xl border border-[#273828]/25 text-sm font-bold tracking-wider text-[#1F2220] font-sans focus:outline-none focus:ring-2 focus:ring-[#E0FE8B] focus:border-[#273828] uppercase" />
+                    </div>
+                    <p id="access-error" class="hidden text-xs font-semibold text-rose-700 bg-rose-50 border border-rose-200 px-3 py-2 rounded-xl"></p>
+                    <button id="access-submit" type="submit"
+                        class="w-full py-3 rounded-xl bg-[#E0FE8B] hover:bg-[#d5f773] text-[#273828] font-display font-bold text-lg tracking-wide transition shadow-sm border border-[#273828]/15">
+                        Entrar al cuaderno
+                    </button>
+                </form>
+
+                <div class="flex items-center justify-between text-[11px] text-[#273828]/60 pt-1 border-t border-slate-100 font-sans">
+                    <span>Acceso exclusivo para alumnos inscritos</span>
+                    <span id="access-student-badge">BODEGA.STUDIO</span>
+                </div>
+            </div>
+        </div>
+    </div>
 
             <div class="p-6 space-y-4">
                 <p class="text-xs sm:text-sm text-[#1F2220]/80 leading-relaxed font-sans">
@@ -805,9 +832,9 @@
 
         document.addEventListener('DOMContentLoaded', () => {
             /* ---------- Access Gate Logic ---------- */
+       /* ---------- Access Gate Logic ---------- */
             const accessGate = document.getElementById('access-gate');
             const accessForm = document.getElementById('access-form');
-            const accessName = document.getElementById('access-name');
             const accessInput = document.getElementById('access-input');
             const accessError = document.getElementById('access-error');
             const accessSubmit = document.getElementById('access-submit');
@@ -828,12 +855,11 @@
 
             accessForm.addEventListener('submit', async (e) => {
                 e.preventDefault();
-                const nombreIngresado = (accessName?.value || '').trim();
                 const code = accessInput.value.trim().toUpperCase();
                 accessError.classList.add('hidden');
 
-                if (!nombreIngresado || !code) {
-                    accessError.textContent = 'Escribe tu nombre y tu clave de acceso.';
+                if (!code) {
+                    accessError.textContent = 'Escribe tu clave de acceso.';
                     accessError.classList.remove('hidden');
                     return;
                 }
@@ -841,18 +867,18 @@
                 accessSubmit.disabled = true;
                 accessSubmit.textContent = 'Verificando...';
                 try {
-                    const url = `${GOOGLE_SCRIPT_URL}?nombre=${encodeURIComponent(nombreIngresado)}&clave=${encodeURIComponent(code)}`;
+                    const url = `${GOOGLE_SCRIPT_URL}?clave=${encodeURIComponent(code)}`;
                     const res = await fetch(url);
                     const data = await res.json();
 
                     if (data && data.valido) {
-                        const nombreConfirmado = data.nombre || nombreIngresado;
+                        const nombreConfirmado = data.nombre || '';
                         sessionStorage.setItem('bodega_unlocked', '1');
                         sessionStorage.setItem('bodega_student', nombreConfirmado);
                         unlockWorkbook(nombreConfirmado);
                         return;
                     }
-                    accessError.textContent = 'El nombre y la clave no coinciden o están inactivos.';
+                    accessError.textContent = 'Clave incorrecta o inactiva. Verifica el código que te asignaron.';
                     accessError.classList.remove('hidden');
                 } catch (err) {
                     accessError.textContent = 'No se pudo verificar el acceso. Revisa tu conexión.';
@@ -862,7 +888,6 @@
                     accessSubmit.textContent = 'Entrar al cuaderno';
                 }
             });
-
             const TOTAL = 15;
             const completed = new Set();
             const keys = { alt: false, shift: false, ctrl: false, space: false };
